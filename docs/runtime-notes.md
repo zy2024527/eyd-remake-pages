@@ -33,3 +33,11 @@
 - 启动命令:`dosbox-x -defaultdir /tmp/eydrun -conf mysurface.conf -c "mount a <game>" -c "mount b <game>" -c "mount c <game>" -c "c:" -c "koei"`
 - 不加 `-defaultdir` 会弹 zenity 选目录对话框卡住启动
 - 键盘投递:`xdotool windowraise <win>; xdotool windowfocus --sync <win>; xdotool key --clearmodifiers <key>`
+
+## 姓名输入界面(实测细节)
+
+- 「請輸入姓名:」+ 固定槽位姓名框(6 格,显示为 `—————`,已选字填入)
+- 「請選擇國字」选字表:8 列 × 7 行;底行 = 曰/帀/干/升/也/**前頁**/**後頁**/**結束**
+- 操作:方向键移动黄色光标,Return 选字填入姓名;選到 前頁/後頁 换字表页;結束 确认
+- 注意:xdotool 注键偶发丢键(实测连发方向键×7 只走了 5 格),驱动脚本需逐键截图验证
+- 截图判读:`magick import -window` 无延迟(双次截图 md5 一致),画面不变=真没变
