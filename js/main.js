@@ -1,0 +1,183 @@
+// main.js — 伊忍道 JS 重制:标题→密码→菜单 最小闭环
+// 画布 640×200(EGA mode 0x0E 逻辑分辨率;实机行倍增显示,重制版直接 640×200 后整数放大)
+// 布局/配色全部取自 DOSBox-X 实机截图度量(docs/runtime-notes.md)
+import { GameFont } from './font.js';
+
+const W = 640, H = 200;
+const canvas = document.getElementById('screen');
+const ctx = canvas.getContext('2d');
+ctx.imageSmoothingEnabled = false;
+
+// ---- EGA 标准色(DOSBox 调色板 85/255) ----
+const C = {
+  black: '#000000', white: '#ffffff',
+  blue: '#5555ff', red: '#ff5555', yellow: '#ffff55',
+  green: '#55ff55', cyan: '#55ffff',
+};
+
+// ---- 布局常量(逻辑坐标,来自实机逐像素度量) ----
+const L = {
+  logo: { x: 72, y: 37 },                    // LOGO.png 512×84,1:1 绘制
+  titlePrompt: { x: 280, y: 152 },           // 「請按任意鍵」白色 11px(实测 x=281)
+  pwdBox: { x: 0, y: 0, w: 208, h: 46 },
+  pwdRow1: { x: 0, y: 0 },                   // 「密碼:」14px 表字 蓝 + 半角冒号 黑 + 下划线
+  pwdUnderline: { x: 40, y: 14, w: 8, h: 2 },
+  pwdRow2: { x: 8, y: 22 },                  // 「請輸入正確密碼 「地月火」」 14px(青/黑/红)
+  menuBox: { x: 217, y: 36, w: 206, h: 72 },
+  menuRows: [
+    { x: 224, y: 40, text: '１．開始新遊戲' },
+    { x: 224, y: 52, text: '２．繼續進度檔案' },
+    { x: 224, y: 64, text: '３．製作進度檔案' },
+    { x: 264, y: 88, text: '執行甚麼？' },   // 提示行(全角？)
+  ],
+  selBar: { x: 224, y: 40, w: 192, h: 12 },  // 选中行黄条(蓝内区行槽)
+};
+
+const font = new GameFont();
+let logoImg = null;
+const state = { screen: 'title', sel: 0, blink: 0, flash: null };
+// 测试钩子:?screen=title|password|menu|flash&sel=0..2 便于无头截图验证
+{
+  const q = new URLSearchParams(location.search);
+  if (q.get('screen')) state.screen = q.get('screen');
+  if (q.get('sel') !== null) state.sel = +q.get('sel') | 0;
+  if (q.get('flash')) state.flash = q.get('flash');
+  if (q.get('blink') !== null) state.blink = +q.get('blink') | 0;
+}
+
+// ---- 绘制原语 ----
+function checker(x, y, w, h, a, b) {
+  for (let j = y; j < y + h; j++)
+    for (let i = x; i < x + w; i++) {
+      ctx.fillStyle = ((i + j) & 1) ? b : a;
+      ctx.fillRect(i, j, 1, 1);
+    }
+}
+
+// 菜单框:金色抖动渐变边框(黑/YW/GR/RK 四带 + 侧边 RK/RY),蓝底
+function drawMenuBox() {
+  // 实机逐像素反推:黑外缘 + 红实线 + R/K 棋盘(2px) + R/Y 棋盘(3px) + 蓝内区;四角 4×4 角饰
+  const { x, y, w, h } = L.menuBox;
+  const px = (dx, dy, c) => { ctx.fillStyle = c; ctx.fillRect(x + dx, y + dy, 1, 1); };
+  const K = C.black, R = C.red, Y = C.yellow, W = C.white, G = C.green;
+  ctx.fillStyle = C.blue;                        // 内区 x+7..x+w-8, y+4..y+h-5
+  ctx.fillRect(x + 7, y + 4, w - 14, h - 8);
+  for (let dy = 4; dy < h - 4; dy++) {            // 左右侧边
+    const e = (dy % 2) === 0;
+    px(0, dy, K); px(1, dy, R); px(2, dy, e ? R : K); px(3, dy, e ? K : R);
+    px(4, dy, e ? R : Y); px(5, dy, e ? Y : R); px(6, dy, e ? R : Y);
+    px(w - 7, dy, e ? Y : R); px(w - 6, dy, e ? R : Y); px(w - 5, dy, e ? Y : R);
+    px(w - 4, dy, e ? R : K); px(w - 3, dy, e ? K : R); px(w - 2, dy, R); px(w - 1, dy, K);
+  }
+  for (const dy of [0, h - 4]) {                 // 上下外缘横条
+    for (let dx = 0; dx < w; dx++) px(dx, dy, K);
+    px(1, dy, R); px(2, dy, R); px(w - 3, dy, R); px(w - 2, dy, R);
+  }
+  for (const base of [1, h - 3]) {               // 三条内带:YW / GR / KR
+    for (let dx = 4; dx < w - 4; dx++) {
+      const p = dx % 2;
+      px(dx, base, p ? W : Y); px(dx, base + 1, p ? R : G); px(dx, base + 2, p ? R : K);
+    }
+  }
+  const LC = ['KRRK', 'YYRK', 'YRRK', 'KRRK'];   // 四角 4×4 角饰(实测)
+  const RC = ['KRRK', 'KRYY', 'KRRY', 'KRRK'];
+  for (const cy of [0, h - 4]) {
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+      const pick = (s) => (s === 'K' ? K : s === 'R' ? R : Y);
+      px(c, cy + r, pick(LC[r][c]));
+      px(w - 4 + c, cy + r, pick(RC[r][c]));
+    }
+  }
+}
+
+function drawPwdBox() {
+  // 实机:纯白矩形 208×46@(0,0),无边框
+  const b = L.pwdBox;
+  ctx.fillStyle = C.white;
+  ctx.fillRect(b.x, b.y, b.w, b.h);
+}
+
+// ---- 画面 ----
+function drawTitle() {
+  ctx.fillStyle = C.black; ctx.fillRect(0, 0, W, H);
+  ctx.drawImage(logoImg, L.logo.x, L.logo.y);
+  const t = '請按任意鍵';
+  font.draw(ctx, t, L.titlePrompt.x, L.titlePrompt.y, C.white);
+}
+
+function drawPassword() {
+  ctx.fillStyle = C.black; ctx.fillRect(0, 0, W, H);
+  drawPwdBox();
+  // 行1:密碼: (14px 表字 蓝 + 半角冒号 黑) + 输入位下划线
+  font.drawPwd(ctx, '密碼', L.pwdRow1.x, L.pwdRow1.y, C.blue);
+  font.drawPwd(ctx, ':', 32, L.pwdRow1.y, C.black);
+  const u = L.pwdUnderline;
+  ctx.fillStyle = C.black;
+  ctx.fillRect(u.x, u.y, u.w, u.h);
+  // 行2:請輸入正確密碼 「地月火」(原版即明示;校验已废)
+  const p = L.pwdRow2;
+  font.drawPwd(ctx, '請輸入正確密碼', p.x, p.y, C.cyan);
+  let x = p.x + 7 * 16 + 16;                 // 7 全角 + 全角空格
+  font.drawPwd(ctx, '「', x, p.y, C.black); x += 8;
+  font.drawPwd(ctx, '地月火', x, p.y, C.red); x += 48;
+  font.drawPwd(ctx, '」', x, p.y, C.black);
+}
+
+function drawMenu() {
+  ctx.fillStyle = C.black; ctx.fillRect(0, 0, W, H);
+  drawMenuBox();
+  // 选中行黄条(蓝内区行槽)
+  const sb = L.selBar;
+  ctx.fillStyle = C.yellow;
+  ctx.fillRect(sb.x, sb.y + state.sel * 12, sb.w, sb.h);
+  L.menuRows.forEach((r, i) => {
+    const isSel = i === state.sel && i < 3;
+    font.draw(ctx, r.text, r.x, r.y, i < 3 ? (isSel ? C.black : C.white) : C.white);
+  });
+}
+
+function drawFlash() {
+  ctx.fillStyle = C.black; ctx.fillRect(0, 0, W, H);
+  drawMenuBox();
+  const msg = state.flash;
+  font.draw(ctx, msg, (W - font.measure(msg)) / 2, 60, C.white);
+  const sub = '按任意鍵返回';
+  font.draw(ctx, sub, (W - font.measure(sub)) / 2, 90, C.yellow);
+}
+
+function render() {
+  state.blink = (state.blink + 1) % 60;
+  if (state.screen === 'title') drawTitle();
+  else if (state.screen === 'password') drawPassword();
+  else if (state.screen === 'menu') drawMenu();
+  else if (state.screen === 'flash') drawFlash();
+  requestAnimationFrame(render);
+}
+
+// ---- 输入 ----
+window.addEventListener('keydown', (e) => {
+  if (state.screen === 'title') { state.screen = 'password'; return; }
+  if (state.screen === 'password') { state.screen = 'menu'; return; }
+  if (state.screen === 'flash') { state.screen = 'menu'; return; }
+  if (state.screen === 'menu') {
+    if (e.key === 'ArrowUp') state.sel = (state.sel + 2) % 3;
+    else if (e.key === 'ArrowDown') state.sel = (state.sel + 1) % 3;
+    else if (e.key === 'Enter') {
+      const msgs = ['開始新的遊戲(人物創建在第 8 步)', '讀檔進度檔案(存檔系統在第 11 步)', '製作進度檔案(存檔系統在第 11 步)'];
+      state.flash = msgs[state.sel];
+      state.screen = 'flash';
+    }
+    e.preventDefault();
+  }
+});
+
+// ---- 启动 ----
+await font.load('../assets/gfx/font/atlas.png', '../assets/gfx/font/index.json');
+await font.loadPassword('../assets/gfx/font/password14.json');
+logoImg = await new Promise((res, rej) => {
+  const im = new Image();
+  im.onload = () => res(im);
+  im.onerror = () => rej(new Error('LOGO load fail'));
+  im.src = '../assets/gfx/npk/LOGO.png';
+});
+render();

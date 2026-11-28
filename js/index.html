@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>伊忍道 (EYD) — JS 重制</title>
+<style>
+  html, body { margin: 0; background: #000; color: #888; font: 13px/1.6 monospace; }
+  #wrap { display: flex; flex-direction: column; align-items: flex-start; padding: 16px; }
+  canvas#screen {
+    width: 1920px; height: 600px;           /* 640×200 ×3 */
+    image-rendering: pixelated; image-rendering: crisp-edges;
+    background: #000;
+  }
+  #hint { margin-top: 8px; }
+  a { color: #6af; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="screen" width="640" height="200"></canvas>
+  <div id="hint">
+    標題:任意鍵 → 密碼:任意鍵(校驗已廢) → 選單:↑↓ + Enter
+  </div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

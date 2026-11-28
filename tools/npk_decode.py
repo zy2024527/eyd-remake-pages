@@ -77,7 +77,7 @@ def to_pixels(w, h, canvas):
     return px
 
 # default EGA-ish palette guess; index order is arbitrary colour 0..7
-PALETTE = [(0,0,0),(0,0,170),(0,170,0),(0,170,170),(170,0,0),(170,0,170),(170,85,0),(170,170,170)]
+PALETTE = [(0,0,0),(85,85,255),(85,255,85),(85,255,255),(255,85,85),(255,85,255),(255,255,85),(255,255,255)]   # 实机调色板:黑 + 7 亮色(EGA 索引 0 与 8-15);由 DOSBox-X 实机截图对配验证
 
 def write_png(px, w, h, path, palette=PALETTE, scale=2):
     from PIL import Image

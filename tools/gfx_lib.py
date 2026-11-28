@@ -22,8 +22,7 @@ import os, struct, sys
 GAME_DIR = os.environ.get('GAME_DIR', '/home/zy/game/eyd')
 OUT_DIR  = os.environ.get('OUT_DIR',  '/home/zy/game/eyd-remake/assets/gfx/dat')
 
-PAL = [(0,0,0),(0,0,170),(0,170,0),(0,170,170),
-       (170,0,0),(170,0,170),(170,85,0),(170,170,170)]   # EGA 2-bit-per-plane 8-color subset
+PAL = [(0,0,0),(85,85,255),(85,255,85),(85,255,255),(255,85,85),(255,85,255),(255,255,85),(255,255,255)]   # 实机调色板:黑 + 7 亮色(EGA 索引 0 与 8-15);由 DOSBox-X 实机截图对配验证   # EGA 2-bit-per-plane 8-color subset
 ORDER = (0, 2, 1)   # plane order in file: P0, P2, P1 -> palette bit positions
 
 def rd(name):
