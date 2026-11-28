@@ -1,0 +1,8 @@
+PLAY.PUT     size=   576 head: ff 00 00 ff 00 00 ff 30 30 ff 30 30 ff 18 18 ff 60 60 ff 0c 0c ff c0 c0 ff 07 07 ff 80 80 ff 03
+LCMEMO.TAB   size=  4544 head: 45 54 10 00 00 0f 00 00 00 00 00 00 00 00 00 00 09 d8 28 00 89 8b 8c 06 89 f8 90 a1 91 de 88 00
+MACHI.DAT    size= 19470 head: 18 18 18 2f b0 04 1c aa 02 88 09 aa 03 1d b0 08 1c aa 02 88 09 aa 03 1d b0 08 1c 01 02 84 04 05
+HEXMAP.DAT   size=  7680 head: 03 03 03 00 00 00 00 00 00 00 00 00 03 03 00 00 03 03 03 04 00 00 00 20 20 20 00 03 03 03 00 00
+RJDATA.CIM   size=  7020 head: 92 ca a4 92 00 00 00 00 00 00 00 00 00 00 00 00 0c 00 00 00 50 00 00 03 05 03 00 00 00 06 0e ff
+YUUGRP.DAT   size=  5952 head: f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6 f6
+MUSIC.CIM    MISSING(文件名表有引用但磁盘缺失)
+ENDLOAD.CIM  MISSING(文件名表有引用但磁盘缺失)

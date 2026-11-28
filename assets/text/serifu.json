@@ -1,0 +1,3918 @@
+{
+ "encoding": "big5(自定义两字节码→字模下标,见 docs/formats-findings.md §2.1)",
+ "source": "SERIFU.DAT",
+ "count": 782,
+ "entries": [
+  {
+   "index": 1,
+   "offset": 2,
+   "text": "{ESC:1b433601}{NAME}{ESC:1b433701}﹐很不幸﹐我要自己走了﹐我們合不來。"
+  },
+  {
+   "index": 2,
+   "offset": 49,
+   "text": "{ESC:1b433601}{NAME}{ESC:1b433701}，再見。我們合不來﹐多保重！"
+  },
+  {
+   "index": 3,
+   "offset": 88,
+   "text": "信長出現在我眼前﹐我很驚訝地發現他身上沒有一絲傷痕。我想殺他﹐可他周圍衛兵太多。{ESC:1b47}"
+  },
+  {
+   "index": 4,
+   "offset": 171,
+   "text": "我看到信長被一塊大布裹著身體﹐全身被烈燄燒傷﹐但他好像還活著。{ESC:1b47}"
+  },
+  {
+   "index": 5,
+   "offset": 236,
+   "text": "站低點﹐屏住氣。"
+  },
+  {
+   "index": 6,
+   "offset": 253,
+   "text": "信長的樣子出現在我腦海裡。"
+  },
+  {
+   "index": 7,
+   "offset": 280,
+   "text": "放出火毬！"
+  },
+  {
+   "index": 8,
+   "offset": 291,
+   "text": "吹出寒風"
+  },
+  {
+   "index": 9,
+   "offset": 300,
+   "text": "放出閃光！"
+  },
+  {
+   "index": 10,
+   "offset": 311,
+   "text": "吹響怪笛！"
+  },
+  {
+   "index": 11,
+   "offset": 322,
+   "text": "噴出毒氣！"
+  },
+  {
+   "index": 12,
+   "offset": 333,
+   "text": "催眠！放出臭氣！"
+  },
+  {
+   "index": 13,
+   "offset": 350,
+   "text": "發出氣功！"
+  },
+  {
+   "index": 14,
+   "offset": 361,
+   "text": "呼喚同伴！"
+  },
+  {
+   "index": 15,
+   "offset": 372,
+   "text": "放出衝擊波！"
+  },
+  {
+   "index": 17,
+   "offset": 386,
+   "text": "還在失明。"
+  },
+  {
+   "index": 18,
+   "offset": 397,
+   "text": "還在暈眩。"
+  },
+  {
+   "index": 19,
+   "offset": 408,
+   "text": "還在中毒。"
+  },
+  {
+   "index": 20,
+   "offset": 419,
+   "text": "還在昏睡。"
+  },
+  {
+   "index": 21,
+   "offset": 430,
+   "text": "還在失明！"
+  },
+  {
+   "index": 22,
+   "offset": 441,
+   "text": "特別暈眩。"
+  },
+  {
+   "index": 23,
+   "offset": 452,
+   "text": "中毒了！"
+  },
+  {
+   "index": 24,
+   "offset": 461,
+   "text": "還在昏睡。"
+  },
+  {
+   "index": 25,
+   "offset": 472,
+   "text": "今天這沒人。{ESC:1b47}"
+  },
+  {
+   "index": 26,
+   "offset": 487,
+   "text": "你是唯一的顧客。{ESC:1b47}"
+  },
+  {
+   "index": 27,
+   "offset": 506,
+   "text": "你要見誰？"
+  },
+  {
+   "index": 28,
+   "offset": 517,
+   "text": "是怎麼樣的人？"
+  },
+  {
+   "index": 29,
+   "offset": 532,
+   "text": "對老人這只是一點小事。"
+  },
+  {
+   "index": 30,
+   "offset": 555,
+   "text": "我喉嚥有點疼﹐我怕是感冒···"
+  },
+  {
+   "index": 31,
+   "offset": 586,
+   "text": "身體不好﹐我想對忍者是禁忌。"
+  },
+  {
+   "index": 32,
+   "offset": 615,
+   "text": "這是個外國酒鬼。"
+  },
+  {
+   "index": 33,
+   "offset": 632,
+   "text": "我想不是這個財寶。"
+  },
+  {
+   "index": 34,
+   "offset": 651,
+   "text": "田澤湖。"
+  },
+  {
+   "index": 35,
+   "offset": 660,
+   "text": "西﹕陸前。{LF}北﹕陸中。"
+  },
+  {
+   "index": 36,
+   "offset": 682,
+   "text": "信濃川。"
+  },
+  {
+   "index": 37,
+   "offset": 691,
+   "text": "東南﹕富士山。"
+  },
+  {
+   "index": 38,
+   "offset": 706,
+   "text": "扔掉廢物！"
+  },
+  {
+   "index": 39,
+   "offset": 717,
+   "text": "東﹕御獄山。{LF}南﹕美濃。{LF}北﹕越中。"
+  },
+  {
+   "index": 40,
+   "offset": 752,
+   "text": "加油﹐{NAME}。"
+  },
+  {
+   "index": 41,
+   "offset": 763,
+   "text": "請到白濱來。"
+  },
+  {
+   "index": 42,
+   "offset": 776,
+   "text": "在相模購物！"
+  },
+  {
+   "index": 43,
+   "offset": 789,
+   "text": "土佐城城主﹐{LF}把山清掃幹淨！"
+  },
+  {
+   "index": 44,
+   "offset": 817,
+   "text": "寫上{NAME}{LF}到此一遊。"
+  },
+  {
+   "index": 45,
+   "offset": 835,
+   "text": "勝利是我們的﹐{LF}謝謝你的幫助。{ESC:1b4b}{ESC:1b47}"
+  },
+  {
+   "index": 46,
+   "offset": 869,
+   "text": "這次我們敗了﹐{LF}下次希望能轉運。{ESC:1b4b}{ESC:1b47}"
+  },
+  {
+   "index": 47,
+   "offset": 905,
+   "text": "我們沒準備好。"
+  },
+  {
+   "index": 48,
+   "offset": 920,
+   "text": "下次再努力。{ESC:1b47}"
+  },
+  {
+   "index": 49,
+   "offset": 935,
+   "text": "不久我們的機會就會來了。"
+  },
+  {
+   "index": 50,
+   "offset": 960,
+   "text": "我希望你來參戰。{ESC:1b47}"
+  },
+  {
+   "index": 51,
+   "offset": 979,
+   "text": "那真漂亮。"
+  },
+  {
+   "index": 52,
+   "offset": 990,
+   "text": "我們的君主會非常高興的。{ESC:1b47}"
+  },
+  {
+   "index": 53,
+   "offset": 1017,
+   "text": "你做的太好了！"
+  },
+  {
+   "index": 54,
+   "offset": 1032,
+   "text": "見到你真高興﹐{LF}希望我們再見。{ESC:1b47}"
+  },
+  {
+   "index": 55,
+   "offset": 1064,
+   "text": "我的夢想實現了。"
+  },
+  {
+   "index": 56,
+   "offset": 1081,
+   "text": "是一場艱難的戰鬥。"
+  },
+  {
+   "index": 57,
+   "offset": 1100,
+   "text": "我需要你的幫助﹐{LF}你能幫我嗎？{ESC:1b47}"
+  },
+  {
+   "index": 58,
+   "offset": 1132,
+   "text": "是信長的領土。"
+  },
+  {
+   "index": 59,
+   "offset": 1147,
+   "text": "服從信長。"
+  },
+  {
+   "index": 60,
+   "offset": 1158,
+   "text": "是中立國。"
+  },
+  {
+   "index": 61,
+   "offset": 1169,
+   "text": "的君主是信長{LF}的敵人。"
+  },
+  {
+   "index": 62,
+   "offset": 1191,
+   "text": "的君主不能勸動。"
+  },
+  {
+   "index": 63,
+   "offset": 1208,
+   "text": "的君主在徵招部下。"
+  },
+  {
+   "index": 64,
+   "offset": 1227,
+   "text": "在加強防線。"
+  },
+  {
+   "index": 65,
+   "offset": 1240,
+   "text": "信長打敗了另一個首領。"
+  },
+  {
+   "index": 66,
+   "offset": 1263,
+   "text": "是富強的國。"
+  },
+  {
+   "index": 67,
+   "offset": 1276,
+   "text": "是實力一般的國家。"
+  },
+  {
+   "index": 68,
+   "offset": 1295,
+   "text": "是弱國。"
+  },
+  {
+   "index": 69,
+   "offset": 1304,
+   "text": "□椇\u000b¿"
+  },
+  {
+   "index": 70,
+   "offset": 1311,
+   "text": "□\f□\f□\f勯\f蝬\f熼\f嬯\fÏ"
+  },
+  {
+   "index": 71,
+   "offset": 1335,
+   "text": "□\r□\r□\r韄\r□\r□\r□\rß"
+  },
+  {
+   "index": 72,
+   "offset": 1359,
+   "text": "\u000e□\u000e□\u000e□\u000e□\u000e□\u000e□\u000e□\u000eï"
+  },
+  {
+   "index": 73,
+   "offset": 1383,
+   "text": "\u000f□\u000f□\u000f□\u000f□\u000f□\u000f□\u000f□\u000fÿ"
+  },
+  {
+   "index": 74,
+   "offset": 1407,
+   "text": "\u0010\u0001!\u0010\u0003A\u0010\u0005a\u0010\u0007□\t□\u000b□\r□\u000f\u0001\u0011\u0011!\u0011\u0013A\u0011\u0015a\u0011\u0017□\u0019□\u001b□\u001d□\u001f\u0001\u0012!!\u0012#A\u0012%a\u0012'□)□+□-□/\u0001\u00131□3□5a\u00137□9□;□=□?\u0001\u0014A!\u0014[C]A\u0014□□□□\u0014[K]□[M]□[O]\u0001\u0015[Q]!\u0015[S]A\u0015[U]a□□□□□□□□\u001f□□\u000f□□□□\u0001□□"
+  },
+  {
+   "index": 75,
+   "offset": 1574,
+   "text": "\u000f□ü"
+  },
+  {
+   "index": 76,
+   "offset": 1579,
+   "text": "□þ"
+  },
+  {
+   "index": 77,
+   "offset": 1584,
+   "text": "?□ÿ"
+  },
+  {
+   "index": 78,
+   "offset": 1589,
+   "text": "?□ÿ"
+  },
+  {
+   "index": 79,
+   "offset": 1594,
+   "text": "?□ÿ"
+  },
+  {
+   "index": 80,
+   "offset": 1599,
+   "text": "□þ"
+  },
+  {
+   "index": 81,
+   "offset": 1604,
+   "text": "□ü"
+  },
+  {
+   "index": 82,
+   "offset": 1609,
+   "text": "?□ð"
+  },
+  {
+   "index": 83,
+   "offset": 1614,
+   "text": "?□□\u001f□□\u001f□□\u000f□□\u000f□□\u000f□□\u001f□□□□□□□\u001f□□\u001f□□□□[C]□□“□□\u0007□□\u0007□ð"
+  },
+  {
+   "index": 84,
+   "offset": 1694,
+   "text": "\u000f□ø"
+  },
+  {
+   "index": 85,
+   "offset": 1699,
+   "text": "□ü"
+  },
+  {
+   "index": 86,
+   "offset": 1704,
+   "text": "?□ü"
+  },
+  {
+   "index": 87,
+   "offset": 1709,
+   "text": "□ü"
+  },
+  {
+   "index": 88,
+   "offset": 1714,
+   "text": "□þ"
+  },
+  {
+   "index": 89,
+   "offset": 1719,
+   "text": "□þ"
+  },
+  {
+   "index": 90,
+   "offset": 1724,
+   "text": "?□þ"
+  },
+  {
+   "index": 91,
+   "offset": 1729,
+   "text": "□ü"
+  },
+  {
+   "index": 92,
+   "offset": 1734,
+   "text": "\u000f□□\u000f□□\u000f□□\u001f□□?□□\u000f□□□□□□□□□□□□"
+  },
+  {
+   "index": 93,
+   "offset": 1785,
+   "text": "□\u0003"
+  },
+  {
+   "index": 94,
+   "offset": 1790,
+   "text": "\u0007à"
+  },
+  {
+   "index": 95,
+   "offset": 1793,
+   "text": "À"
+  },
+  {
+   "index": 96,
+   "offset": 1796,
+   "text": "À"
+  },
+  {
+   "index": 97,
+   "offset": 1799,
+   "text": "□?□?□\u000fü"
+  },
+  {
+   "index": 98,
+   "offset": 1811,
+   "text": "勯!□□鉆□□□□□□□□□"
+  },
+  {
+   "index": 99,
+   "offset": 1840,
+   "text": "?□"
+  },
+  {
+   "index": 100,
+   "offset": 1844,
+   "text": "□□□□□□□\u001e\u001f□\u000f□\u0003\u0007□\u0007□□□□□□□□□□\u0007□\u0007□\u0007□\u001fÿ"
+  },
+  {
+   "index": 101,
+   "offset": 1903,
+   "text": "þ"
+  },
+  {
+   "index": 102,
+   "offset": 1906,
+   "text": "ü"
+  },
+  {
+   "index": 103,
+   "offset": 1909,
+   "text": "□\u0001□\u0001□"
+  },
+  {
+   "index": 104,
+   "offset": 1918,
+   "text": "□"
+  },
+  {
+   "index": 105,
+   "offset": 1921,
+   "text": "□□\u0003□\u0007□□□□\u001f□\u0003□□□□\u0007□□□"
+  },
+  {
+   "index": 106,
+   "offset": 1958,
+   "text": "\u000f□"
+  },
+  {
+   "index": 107,
+   "offset": 1962,
+   "text": "?□"
+  },
+  {
+   "index": 108,
+   "offset": 1966,
+   "text": "□□□□□□□\u001e\u0007□\u000f□\u0007\u0007□\u000f□□□□□□□□□□□□□\u000f□□□□\u000f□□\u0007□□\u0005\u0007□ÿ"
+  },
+  {
+   "index": 109,
+   "offset": 2044,
+   "text": "\u000f□ø"
+  },
+  {
+   "index": 110,
+   "offset": 2049,
+   "text": "□à"
+  },
+  {
+   "index": 111,
+   "offset": 2054,
+   "text": "?□À"
+  },
+  {
+   "index": 112,
+   "offset": 2059,
+   "text": "□"
+  },
+  {
+   "index": 113,
+   "offset": 2064,
+   "text": "□ÿ"
+  },
+  {
+   "index": 115,
+   "offset": 2069,
+   "text": "□□"
+  },
+  {
+   "index": 116,
+   "offset": 2074,
+   "text": "□□"
+  },
+  {
+   "index": 117,
+   "offset": 2079,
+   "text": "□>"
+  },
+  {
+   "index": 118,
+   "offset": 2084,
+   "text": "?□ü"
+  },
+  {
+   "index": 119,
+   "offset": 2089,
+   "text": "\u000f□□\u000f□□\u000f□□\u001f□□?□□\u001f□□□□□□□□□□□□□□□\u001f□\u001f□□\u000f□ÿ"
+  },
+  {
+   "index": 120,
+   "offset": 2158,
+   "text": "□à"
+  },
+  {
+   "index": 121,
+   "offset": 2164,
+   "text": "?□ø"
+  },
+  {
+   "index": 122,
+   "offset": 2169,
+   "text": "□ø"
+  },
+  {
+   "index": 123,
+   "offset": 2174,
+   "text": "□□\u0001□□\u0001□□\u0001□□\u0001□□\u0001□□\u0001□□\u0001□□\u0003□□\u0003□□\u0007□□\u0007□□\u0007□□□□□□□□□□□□\u000f□\u0007□\u0007□\u0007□"
+  },
+  {
+   "index": 124,
+   "offset": 2271,
+   "text": "ø"
+  },
+  {
+   "index": 125,
+   "offset": 2274,
+   "text": "ð"
+  },
+  {
+   "index": 126,
+   "offset": 2277,
+   "text": "\u000fð"
+  },
+  {
+   "index": 127,
+   "offset": 2280,
+   "text": "□"
+  },
+  {
+   "index": 128,
+   "offset": 2283,
+   "text": "靳"
+  },
+  {
+   "index": 129,
+   "offset": 2286,
+   "text": "aá"
+  },
+  {
+   "index": 130,
+   "offset": 2289,
+   "text": "1豦8□8\u000f□□□"
+  },
+  {
+   "index": 131,
+   "offset": 2304,
+   "text": "\u000fÀ"
+  },
+  {
+   "index": 132,
+   "offset": 2307,
+   "text": "\u000f"
+  },
+  {
+   "index": 134,
+   "offset": 2310,
+   "text": "\u000fà"
+  },
+  {
+   "index": 135,
+   "offset": 2313,
+   "text": "□ÿ"
+  },
+  {
+   "index": 139,
+   "offset": 2321,
+   "text": "\u0003\u0003"
+  },
+  {
+   "index": 151,
+   "offset": 2335,
+   "text": "\u0005"
+  },
+  {
+   "index": 179,
+   "offset": 2365,
+   "text": "\u0006"
+  },
+  {
+   "index": 181,
+   "offset": 2368,
+   "text": "<"
+  },
+  {
+   "index": 184,
+   "offset": 2372,
+   "text": "媵"
+  },
+  {
+   "index": 192,
+   "offset": 2383,
+   "text": "x"
+  },
+  {
+   "index": 194,
+   "offset": 2386,
+   "text": "À"
+  },
+  {
+   "index": 202,
+   "offset": 2395,
+   "text": "\u0007"
+  },
+  {
+   "index": 204,
+   "offset": 2398,
+   "text": "[P]"
+  },
+  {
+   "index": 206,
+   "offset": 2401,
+   "text": "`"
+  },
+  {
+   "index": 214,
+   "offset": 2410,
+   "text": "\u0003"
+  },
+  {
+   "index": 216,
+   "offset": 2413,
+   "text": "□"
+  },
+  {
+   "index": 217,
+   "offset": 2416,
+   "text": "p"
+  },
+  {
+   "index": 225,
+   "offset": 2425,
+   "text": "\u0005"
+  },
+  {
+   "index": 227,
+   "offset": 2428,
+   "text": "q\u0004"
+  },
+  {
+   "index": 228,
+   "offset": 2431,
+   "text": "@"
+  },
+  {
+   "index": 236,
+   "offset": 2440,
+   "text": "\u0002"
+  },
+  {
+   "index": 238,
+   "offset": 2443,
+   "text": "□"
+  },
+  {
+   "index": 239,
+   "offset": 2446,
+   "text": ""
+  },
+  {
+   "index": 247,
+   "offset": 2455,
+   "text": "\u0001"
+  },
+  {
+   "index": 249,
+   "offset": 2458,
+   "text": "[E]\u0010"
+  },
+  {
+   "index": 262,
+   "offset": 2473,
+   "text": "□"
+  },
+  {
+   "index": 275,
+   "offset": 2488,
+   "text": "□"
+  },
+  {
+   "index": 288,
+   "offset": 2503,
+   "text": "*"
+  },
+  {
+   "index": 299,
+   "offset": 2516,
+   "text": "\u0001"
+  },
+  {
+   "index": 300,
+   "offset": 2518,
+   "text": "[T]"
+  },
+  {
+   "index": 311,
+   "offset": 2530,
+   "text": "\u0003"
+  },
+  {
+   "index": 313,
+   "offset": 2533,
+   "text": "ú"
+  },
+  {
+   "index": 326,
+   "offset": 2548,
+   "text": "\u0005"
+  },
+  {
+   "index": 339,
+   "offset": 2563,
+   "text": "\u0002"
+  },
+  {
+   "index": 341,
+   "offset": 2566,
+   "text": ""
+  },
+  {
+   "index": 351,
+   "offset": 2578,
+   "text": "\u0003"
+  },
+  {
+   "index": 353,
+   "offset": 2581,
+   "text": "@"
+  },
+  {
+   "index": 361,
+   "offset": 2590,
+   "text": "\u0002"
+  },
+  {
+   "index": 363,
+   "offset": 2593,
+   "text": "\u0002"
+  },
+  {
+   "index": 365,
+   "offset": 2596,
+   "text": ""
+  },
+  {
+   "index": 373,
+   "offset": 2605,
+   "text": "\u0001"
+  },
+  {
+   "index": 375,
+   "offset": 2608,
+   "text": "\u0001"
+  },
+  {
+   "index": 377,
+   "offset": 2611,
+   "text": "@"
+  },
+  {
+   "index": 385,
+   "offset": 2620,
+   "text": "\u0002"
+  },
+  {
+   "index": 390,
+   "offset": 2626,
+   "text": ""
+  },
+  {
+   "index": 398,
+   "offset": 2635,
+   "text": "\u0004"
+  },
+  {
+   "index": 403,
+   "offset": 2641,
+   "text": "@"
+  },
+  {
+   "index": 431,
+   "offset": 2671,
+   "text": "@"
+  },
+  {
+   "index": 446,
+   "offset": 2687,
+   "text": "媵"
+  },
+  {
+   "index": 458,
+   "offset": 2701,
+   "text": "@"
+  },
+  {
+   "index": 481,
+   "offset": 2726,
+   "text": "\u0003\u0003<"
+  },
+  {
+   "index": 483,
+   "offset": 2731,
+   "text": "[P]"
+  },
+  {
+   "index": 491,
+   "offset": 2740,
+   "text": "\u0002"
+  },
+  {
+   "index": 493,
+   "offset": 2743,
+   "text": "z"
+  },
+  {
+   "index": 495,
+   "offset": 2746,
+   "text": "`"
+  },
+  {
+   "index": 503,
+   "offset": 2755,
+   "text": "\u0006"
+  },
+  {
+   "index": 505,
+   "offset": 2758,
+   "text": "[T]"
+  },
+  {
+   "index": 507,
+   "offset": 2761,
+   "text": "Ð"
+  },
+  {
+   "index": 515,
+   "offset": 2770,
+   "text": "\u000e"
+  },
+  {
+   "index": 517,
+   "offset": 2773,
+   "text": ")\u0002"
+  },
+  {
+   "index": 526,
+   "offset": 2785,
+   "text": "\u0007"
+  },
+  {
+   "index": 528,
+   "offset": 2788,
+   "text": "□"
+  },
+  {
+   "index": 529,
+   "offset": 2791,
+   "text": "@"
+  },
+  {
+   "index": 537,
+   "offset": 2800,
+   "text": "\u0002"
+  },
+  {
+   "index": 539,
+   "offset": 2803,
+   "text": "□"
+  },
+  {
+   "index": 540,
+   "offset": 2806,
+   "text": ""
+  },
+  {
+   "index": 548,
+   "offset": 2815,
+   "text": "\u0001"
+  },
+  {
+   "index": 550,
+   "offset": 2818,
+   "text": "[E]\u0010"
+  },
+  {
+   "index": 560,
+   "offset": 2830,
+   "text": "\u0002"
+  },
+  {
+   "index": 562,
+   "offset": 2833,
+   "text": "□"
+  },
+  {
+   "index": 572,
+   "offset": 2845,
+   "text": "\u0003"
+  },
+  {
+   "index": 574,
+   "offset": 2848,
+   "text": "\u0015@"
+  },
+  {
+   "index": 584,
+   "offset": 2860,
+   "text": "\u0001"
+  },
+  {
+   "index": 586,
+   "offset": 2863,
+   "text": "*"
+  },
+  {
+   "index": 597,
+   "offset": 2876,
+   "text": "\u0001"
+  },
+  {
+   "index": 598,
+   "offset": 2878,
+   "text": "[U]"
+  },
+  {
+   "index": 612,
+   "offset": 2893,
+   "text": "ê"
+  },
+  {
+   "index": 614,
+   "offset": 2896,
+   "text": ""
+  },
+  {
+   "index": 622,
+   "offset": 2905,
+   "text": "\u0001"
+  },
+  {
+   "index": 624,
+   "offset": 2908,
+   "text": "[U]"
+  },
+  {
+   "index": 626,
+   "offset": 2911,
+   "text": "@"
+  },
+  {
+   "index": 634,
+   "offset": 2920,
+   "text": "\u0002"
+  },
+  {
+   "index": 636,
+   "offset": 2923,
+   "text": ""
+  },
+  {
+   "index": 646,
+   "offset": 2935,
+   "text": "\u0005"
+  },
+  {
+   "index": 648,
+   "offset": 2938,
+   "text": "\u0001"
+  },
+  {
+   "index": 650,
+   "offset": 2941,
+   "text": "@"
+  },
+  {
+   "index": 663,
+   "offset": 2956,
+   "text": ""
+  },
+  {
+   "index": 671,
+   "offset": 2965,
+   "text": "\u0005"
+  },
+  {
+   "index": 673,
+   "offset": 2968,
+   "text": "\u0001"
+  },
+  {
+   "index": 697,
+   "offset": 2995,
+   "text": "\u0004"
+  },
+  {
+   "index": 702,
+   "offset": 3001,
+   "text": "\u0014"
+  },
+  {
+   "index": 724,
+   "offset": 3025,
+   "text": "\u0002"
+  },
+  {
+   "index": 749,
+   "offset": 3052,
+   "text": "j"
+  },
+  {
+   "index": 757,
+   "offset": 3061,
+   "text": "□\u000e"
+  },
+  {
+   "index": 762,
+   "offset": 3070,
+   "text": "¨"
+  },
+  {
+   "index": 765,
+   "offset": 3074,
+   "text": ""
+  },
+  {
+   "index": 767,
+   "offset": 3077,
+   "text": "ý"
+  },
+  {
+   "index": 769,
+   "offset": 3080,
+   "text": "ø"
+  },
+  {
+   "index": 772,
+   "offset": 3085,
+   "text": "«"
+  },
+  {
+   "index": 776,
+   "offset": 3091,
+   "text": "5"
+  },
+  {
+   "index": 778,
+   "offset": 3094,
+   "text": "[U]"
+  },
+  {
+   "index": 780,
+   "offset": 3097,
+   "text": "@"
+  },
+  {
+   "index": 782,
+   "offset": 3100,
+   "text": "*"
+  },
+  {
+   "index": 784,
+   "offset": 3103,
+   "text": "\u0003"
+  },
+  {
+   "index": 788,
+   "offset": 3109,
+   "text": "5"
+  },
+  {
+   "index": 790,
+   "offset": 3112,
+   "text": "\u0001"
+  },
+  {
+   "index": 792,
+   "offset": 3115,
+   "text": "@"
+  },
+  {
+   "index": 796,
+   "offset": 3121,
+   "text": "¡"
+  },
+  {
+   "index": 798,
+   "offset": 3124,
+   "text": ""
+  },
+  {
+   "index": 800,
+   "offset": 3127,
+   "text": "\u0001"
+  },
+  {
+   "index": 802,
+   "offset": 3130,
+   "text": "Ð"
+  },
+  {
+   "index": 804,
+   "offset": 3133,
+   "text": "[P]"
+  },
+  {
+   "index": 809,
+   "offset": 3139,
+   "text": ":"
+  },
+  {
+   "index": 811,
+   "offset": 3142,
+   "text": "("
+  },
+  {
+   "index": 813,
+   "offset": 3145,
+   "text": "@"
+  },
+  {
+   "index": 815,
+   "offset": 3148,
+   "text": "\u0014"
+  },
+  {
+   "index": 818,
+   "offset": 3152,
+   "text": "\u000e\u000e"
+  },
+  {
+   "index": 821,
+   "offset": 3157,
+   "text": "\b"
+  },
+  {
+   "index": 826,
+   "offset": 3163,
+   "text": "\u0014"
+  },
+  {
+   "index": 828,
+   "offset": 3166,
+   "text": "\u0015"
+  },
+  {
+   "index": 842,
+   "offset": 3181,
+   "text": "p"
+  },
+  {
+   "index": 850,
+   "offset": 3190,
+   "text": "\u0001\b"
+  },
+  {
+   "index": 851,
+   "offset": 3193,
+   "text": "Ð"
+  },
+  {
+   "index": 859,
+   "offset": 3202,
+   "text": "\u0002\u0010"
+  },
+  {
+   "index": 860,
+   "offset": 3205,
+   "text": "¨"
+  },
+  {
+   "index": 868,
+   "offset": 3214,
+   "text": "_"
+  },
+  {
+   "index": 869,
+   "offset": 3217,
+   "text": "@00"
+  },
+  {
+   "index": 872,
+   "offset": 3223,
+   "text": "\u0002"
+  },
+  {
+   "index": 874,
+   "offset": 3226,
+   "text": ""
+  },
+  {
+   "index": 876,
+   "offset": 3229,
+   "text": ""
+  },
+  {
+   "index": 881,
+   "offset": 3235,
+   "text": ")"
+  },
+  {
+   "index": 883,
+   "offset": 3238,
+   "text": "î"
+  },
+  {
+   "index": 891,
+   "offset": 3247,
+   "text": "\u0003``®"
+  },
+  {
+   "index": 901,
+   "offset": 3262,
+   "text": "[N]"
+  },
+  {
+   "index": 909,
+   "offset": 3271,
+   "text": "\u001a"
+  },
+  {
+   "index": 911,
+   "offset": 3274,
+   "text": ""
+  },
+  {
+   "index": 913,
+   "offset": 3277,
+   "text": ""
+  },
+  {
+   "index": 918,
+   "offset": 3283,
+   "text": "5"
+  },
+  {
+   "index": 920,
+   "offset": 3286,
+   "text": "\u0001"
+  },
+  {
+   "index": 922,
+   "offset": 3289,
+   "text": "à"
+  },
+  {
+   "index": 927,
+   "offset": 3295,
+   "text": "*"
+  },
+  {
+   "index": 933,
+   "offset": 3302,
+   "text": "00\u0001"
+  },
+  {
+   "index": 935,
+   "offset": 3307,
+   "text": "Ô"
+  },
+  {
+   "index": 937,
+   "offset": 3310,
+   "text": ""
+  },
+  {
+   "index": 942,
+   "offset": 3316,
+   "text": "*"
+  },
+  {
+   "index": 944,
+   "offset": 3319,
+   "text": "¨"
+  },
+  {
+   "index": 946,
+   "offset": 3322,
+   "text": "[P]"
+  },
+  {
+   "index": 951,
+   "offset": 3328,
+   "text": "\u0010"
+  },
+  {
+   "index": 956,
+   "offset": 3334,
+   "text": "("
+  },
+  {
+   "index": 989,
+   "offset": 3370,
+   "text": "*"
+  },
+  {
+   "index": 1000,
+   "offset": 3382,
+   "text": "è"
+  },
+  {
+   "index": 1005,
+   "offset": 3388,
+   "text": "\u0001\u0010"
+  },
+  {
+   "index": 1006,
+   "offset": 3391,
+   "text": "[P]"
+  },
+  {
+   "index": 1011,
+   "offset": 3397,
+   "text": "\u0006\u0010"
+  },
+  {
+   "index": 1012,
+   "offset": 3400,
+   "text": "¨"
+  },
+  {
+   "index": 1017,
+   "offset": 3406,
+   "text": "7"
+  },
+  {
+   "index": 1020,
+   "offset": 3410,
+   "text": "``"
+  },
+  {
+   "index": 1023,
+   "offset": 3415,
+   "text": "ú"
+  },
+  {
+   "index": 1025,
+   "offset": 3418,
+   "text": ""
+  },
+  {
+   "index": 1027,
+   "offset": 3421,
+   "text": "\u0001"
+  },
+  {
+   "index": 1029,
+   "offset": 3424,
+   "text": "õ"
+  },
+  {
+   "index": 1034,
+   "offset": 3430,
+   "text": "\u0003"
+  },
+  {
+   "index": 1036,
+   "offset": 3433,
+   "text": ""
+  },
+  {
+   "index": 1041,
+   "offset": 3439,
+   "text": "\u0005"
+  },
+  {
+   "index": 1043,
+   "offset": 3442,
+   "text": ""
+  },
+  {
+   "index": 1048,
+   "offset": 3448,
+   "text": "\u0006"
+  },
+  {
+   "index": 1050,
+   "offset": 3451,
+   "text": ""
+  },
+  {
+   "index": 1055,
+   "offset": 3457,
+   "text": "\u0005"
+  },
+  {
+   "index": 1057,
+   "offset": 3460,
+   "text": "\u0014媵"
+  },
+  {
+   "index": 1060,
+   "offset": 3466,
+   "text": "\u0001"
+  },
+  {
+   "index": 1062,
+   "offset": 3469,
+   "text": "□\u0001"
+  },
+  {
+   "index": 1063,
+   "offset": 3473,
+   "text": "□"
+  },
+  {
+   "index": 1066,
+   "offset": 3478,
+   "text": "[T]"
+  },
+  {
+   "index": 1074,
+   "offset": 3487,
+   "text": "h"
+  },
+  {
+   "index": 1079,
+   "offset": 3493,
+   "text": "\u0010"
+  },
+  {
+   "index": 1081,
+   "offset": 3496,
+   "text": "[P]"
+  },
+  {
+   "index": 1089,
+   "offset": 3505,
+   "text": "`"
+  },
+  {
+   "index": 1094,
+   "offset": 3511,
+   "text": "\u0010"
+  },
+  {
+   "index": 1096,
+   "offset": 3514,
+   "text": "[P]"
+  },
+  {
+   "index": 1112,
+   "offset": 3532,
+   "text": "[T]"
+  },
+  {
+   "index": 1126,
+   "offset": 3547,
+   "text": "p"
+  },
+  {
+   "index": 1134,
+   "offset": 3556,
+   "text": "\u0001"
+  },
+  {
+   "index": 1135,
+   "offset": 3559,
+   "text": "¨"
+  },
+  {
+   "index": 1143,
+   "offset": 3568,
+   "text": "\u0003"
+  },
+  {
+   "index": 1144,
+   "offset": 3571,
+   "text": "[P]"
+  },
+  {
+   "index": 1149,
+   "offset": 3577,
+   "text": "\u0001"
+  },
+  {
+   "index": 1151,
+   "offset": 3580,
+   "text": "ú"
+  },
+  {
+   "index": 1153,
+   "offset": 3583,
+   "text": "□0"
+  },
+  {
+   "index": 1156,
+   "offset": 3589,
+   "text": "\u000f"
+  },
+  {
+   "index": 1158,
+   "offset": 3592,
+   "text": "]"
+  },
+  {
+   "index": 1160,
+   "offset": 3595,
+   "text": "@"
+  },
+  {
+   "index": 1165,
+   "offset": 3601,
+   "text": "\u001a"
+  },
+  {
+   "index": 1167,
+   "offset": 3604,
+   "text": "ª"
+  },
+  {
+   "index": 1175,
+   "offset": 3613,
+   "text": "4"
+  },
+  {
+   "index": 1177,
+   "offset": 3616,
+   "text": "\u0014"
+  },
+  {
+   "index": 1185,
+   "offset": 3625,
+   "text": "pp¨"
+  },
+  {
+   "index": 1193,
+   "offset": 3637,
+   "text": "\u0015"
+  },
+  {
+   "index": 1195,
+   "offset": 3640,
+   "text": "[D]"
+  },
+  {
+   "index": 1203,
+   "offset": 3649,
+   "text": "&"
+  },
+  {
+   "index": 1207,
+   "offset": 3655,
+   "text": "\u0018\u0018"
+  },
+  {
+   "index": 1210,
+   "offset": 3661,
+   "text": "#"
+  },
+  {
+   "index": 1212,
+   "offset": 3664,
+   "text": "p"
+  },
+  {
+   "index": 1217,
+   "offset": 3670,
+   "text": "\u0001"
+  },
+  {
+   "index": 1219,
+   "offset": 3673,
+   "text": ""
+  },
+  {
+   "index": 1221,
+   "offset": 3676,
+   "text": "¸"
+  },
+  {
+   "index": 1226,
+   "offset": 3682,
+   "text": "\u0018"
+  },
+  {
+   "index": 1231,
+   "offset": 3688,
+   "text": "\\"
+  },
+  {
+   "index": 1242,
+   "offset": 3700,
+   "text": "("
+  },
+  {
+   "index": 1247,
+   "offset": 3706,
+   "text": "\u0010"
+  },
+  {
+   "index": 1252,
+   "offset": 3712,
+   "text": "\u0010"
+  },
+  {
+   "index": 1263,
+   "offset": 3724,
+   "text": "("
+  },
+  {
+   "index": 1274,
+   "offset": 3736,
+   "text": "[T]"
+  },
+  {
+   "index": 1289,
+   "offset": 3752,
+   "text": "媵"
+  },
+  {
+   "index": 1315,
+   "offset": 3781,
+   "text": "[P]"
+  },
+  {
+   "index": 1336,
+   "offset": 3805,
+   "text": "\u0001"
+  },
+  {
+   "index": 1338,
+   "offset": 3808,
+   "text": "□\u0018[P]"
+  },
+  {
+   "index": 1349,
+   "offset": 3823,
+   "text": "□"
+  },
+  {
+   "index": 1361,
+   "offset": 3838,
+   "text": "[S]\u0004"
+  },
+  {
+   "index": 1362,
+   "offset": 3841,
+   "text": "@"
+  },
+  {
+   "index": 1370,
+   "offset": 3850,
+   "text": "\u0007"
+  },
+  {
+   "index": 1372,
+   "offset": 3853,
+   "text": "□"
+  },
+  {
+   "index": 1373,
+   "offset": 3856,
+   "text": ""
+  },
+  {
+   "index": 1383,
+   "offset": 3868,
+   "text": "[E]\u0010"
+  },
+  {
+   "index": 1393,
+   "offset": 3880,
+   "text": "*"
+  },
+  {
+   "index": 1395,
+   "offset": 3883,
+   "text": "□"
+  },
+  {
+   "index": 1405,
+   "offset": 3895,
+   "text": "[U]"
+  },
+  {
+   "index": 1407,
+   "offset": 3898,
+   "text": "\u0014@"
+  },
+  {
+   "index": 1417,
+   "offset": 3910,
+   "text": "¢"
+  },
+  {
+   "index": 1419,
+   "offset": 3913,
+   "text": "*"
+  },
+  {
+   "index": 1426,
+   "offset": 3922,
+   "text": "\u0001"
+  },
+  {
+   "index": 1428,
+   "offset": 3925,
+   "text": "@\u0001"
+  },
+  {
+   "index": 1429,
+   "offset": 3928,
+   "text": "[T]"
+  },
+  {
+   "index": 1440,
+   "offset": 3940,
+   "text": ""
+  },
+  {
+   "index": 1442,
+   "offset": 3943,
+   "text": "¨"
+  },
+  {
+   "index": 1451,
+   "offset": 3953,
+   "text": "\u0001\u0001\u0001□u"
+  },
+  {
+   "index": 1453,
+   "offset": 3961,
+   "text": "@"
+  },
+  {
+   "index": 1461,
+   "offset": 3970,
+   "text": "\u0002"
+  },
+  {
+   "index": 1463,
+   "offset": 3973,
+   "text": "ª"
+  },
+  {
+   "index": 1473,
+   "offset": 3985,
+   "text": "\u0005"
+  },
+  {
+   "index": 1475,
+   "offset": 3988,
+   "text": "\u0005"
+  },
+  {
+   "index": 1477,
+   "offset": 3991,
+   "text": "@"
+  },
+  {
+   "index": 1485,
+   "offset": 4000,
+   "text": "\u0002"
+  },
+  {
+   "index": 1498,
+   "offset": 4015,
+   "text": "\u0005"
+  },
+  {
+   "index": 1503,
+   "offset": 4021,
+   "text": "@"
+  },
+  {
+   "index": 1525,
+   "offset": 4045,
+   "text": "\u0004"
+  },
+  {
+   "index": 1539,
+   "offset": 4060,
+   "text": "\u0002"
+  },
+  {
+   "index": 1544,
+   "offset": 4066,
+   "text": "\b"
+  },
+  {
+   "index": 1552,
+   "offset": 4075,
+   "text": "\u0004"
+  },
+  {
+   "index": 1566,
+   "offset": 4090,
+   "text": "("
+  },
+  {
+   "index": 1616,
+   "offset": 4141,
+   "text": "\u0001\u0001\u0001"
+  },
+  {
+   "index": 1617,
+   "offset": 4145,
+   "text": "□\fpp\u0001\b"
+  },
+  {
+   "index": 1618,
+   "offset": 4153,
+   "text": "À"
+  },
+  {
+   "index": 1620,
+   "offset": 4156,
+   "text": "\u0005"
+  },
+  {
+   "index": 1627,
+   "offset": 4165,
+   "text": "□"
+  },
+  {
+   "index": 1630,
+   "offset": 4171,
+   "text": "("
+  },
+  {
+   "index": 1638,
+   "offset": 4180,
+   "text": "}\u0001\u0001\u0011媵@"
+  },
+  {
+   "index": 1648,
+   "offset": 4198,
+   "text": "¦"
+  },
+  {
+   "index": 1659,
+   "offset": 4210,
+   "text": "\u0005"
+  },
+  {
+   "index": 1661,
+   "offset": 4213,
+   "text": "[D]"
+  },
+  {
+   "index": 1672,
+   "offset": 4225,
+   "text": "\u0006"
+  },
+  {
+   "index": 1674,
+   "offset": 4228,
+   "text": "\b"
+  },
+  {
+   "index": 1685,
+   "offset": 4240,
+   "text": "\u0003"
+  },
+  {
+   "index": 1687,
+   "offset": 4243,
+   "text": "[P]"
+  },
+  {
+   "index": 1698,
+   "offset": 4255,
+   "text": "\u0002"
+  },
+  {
+   "index": 1700,
+   "offset": 4258,
+   "text": "¨"
+  },
+  {
+   "index": 1711,
+   "offset": 4270,
+   "text": "\u0001"
+  },
+  {
+   "index": 1713,
+   "offset": 4273,
+   "text": "[T]"
+  },
+  {
+   "index": 1724,
+   "offset": 4285,
+   "text": "\u0001"
+  },
+  {
+   "index": 1726,
+   "offset": 4288,
+   "text": "¨"
+  },
+  {
+   "index": 1737,
+   "offset": 4300,
+   "text": "\u0003"
+  },
+  {
+   "index": 1739,
+   "offset": 4303,
+   "text": "[T]"
+  },
+  {
+   "index": 1750,
+   "offset": 4315,
+   "text": "\u0002"
+  },
+  {
+   "index": 1752,
+   "offset": 4318,
+   "text": "("
+  },
+  {
+   "index": 1763,
+   "offset": 4330,
+   "text": "\u0006"
+  },
+  {
+   "index": 1765,
+   "offset": 4333,
+   "text": "p"
+  },
+  {
+   "index": 1776,
+   "offset": 4345,
+   "text": "\u0006"
+  },
+  {
+   "index": 1778,
+   "offset": 4348,
+   "text": "è"
+  },
+  {
+   "index": 1789,
+   "offset": 4360,
+   "text": "\u0001"
+  },
+  {
+   "index": 1791,
+   "offset": 4363,
+   "text": "Ð"
+  },
+  {
+   "index": 1819,
+   "offset": 4393,
+   "text": "Ð"
+  },
+  {
+   "index": 1847,
+   "offset": 4423,
+   "text": "\u0010"
+  },
+  {
+   "index": 1861,
+   "offset": 4438,
+   "text": "("
+  },
+  {
+   "index": 1875,
+   "offset": 4453,
+   "text": "[P]"
+  },
+  {
+   "index": 1904,
+   "offset": 4483,
+   "text": "[P]"
+  },
+  {
+   "index": 1912,
+   "offset": 4492,
+   "text": "8"
+  },
+  {
+   "index": 1917,
+   "offset": 4498,
+   "text": "\u0001"
+  },
+  {
+   "index": 1919,
+   "offset": 4501,
+   "text": "\u0010□"
+  },
+  {
+   "index": 1923,
+   "offset": 4508,
+   "text": "\u0004"
+  },
+  {
+   "index": 1924,
+   "offset": 4510,
+   "text": "¨"
+  },
+  {
+   "index": 1929,
+   "offset": 4516,
+   "text": "\u0001\u0002"
+  },
+  {
+   "index": 1930,
+   "offset": 4519,
+   "text": "[W]"
+  },
+  {
+   "index": 1932,
+   "offset": 4522,
+   "text": ""
+  },
+  {
+   "index": 1934,
+   "offset": 4525,
+   "text": "\u0002"
+  },
+  {
+   "index": 1936,
+   "offset": 4528,
+   "text": "\u000e"
+  },
+  {
+   "index": 1940,
+   "offset": 4534,
+   "text": "\u0005"
+  },
+  {
+   "index": 1942,
+   "offset": 4537,
+   "text": "[T]"
+  },
+  {
+   "index": 1944,
+   "offset": 4540,
+   "text": "[P]"
+  },
+  {
+   "index": 1948,
+   "offset": 4546,
+   "text": "ª"
+  },
+  {
+   "index": 1950,
+   "offset": 4549,
+   "text": "("
+  },
+  {
+   "index": 1952,
+   "offset": 4552,
+   "text": "\u0015"
+  },
+  {
+   "index": 1954,
+   "offset": 4555,
+   "text": "[V]"
+  },
+  {
+   "index": 1956,
+   "offset": 4558,
+   "text": "\u0014"
+  },
+  {
+   "index": 1960,
+   "offset": 4564,
+   "text": "*"
+  },
+  {
+   "index": 1964,
+   "offset": 4570,
+   "text": "\u0014"
+  },
+  {
+   "index": 1966,
+   "offset": 4573,
+   "text": "[U]"
+  },
+  {
+   "index": 1968,
+   "offset": 4576,
+   "text": "\u0004"
+  },
+  {
+   "index": 1970,
+   "offset": 4579,
+   "text": "("
+  },
+  {
+   "index": 1972,
+   "offset": 4582,
+   "text": "\u000e"
+  },
+  {
+   "index": 1974,
+   "offset": 4585,
+   "text": "□\u0002[P]"
+  },
+  {
+   "index": 1979,
+   "offset": 4595,
+   "text": "\u0006\u0006"
+  },
+  {
+   "index": 1980,
+   "offset": 4598,
+   "text": "``*"
+  },
+  {
+   "index": 1982,
+   "offset": 4603,
+   "text": ""
+  },
+  {
+   "index": 1987,
+   "offset": 4609,
+   "text": "\u0014"
+  },
+  {
+   "index": 1995,
+   "offset": 4618,
+   "text": "*"
+  },
+  {
+   "index": 2002,
+   "offset": 4627,
+   "text": "\u0004"
+  },
+  {
+   "index": 2004,
+   "offset": 4630,
+   "text": "\u0010"
+  },
+  {
+   "index": 2009,
+   "offset": 4636,
+   "text": ":"
+  },
+  {
+   "index": 2011,
+   "offset": 4639,
+   "text": "0"
+  },
+  {
+   "index": 2052,
+   "offset": 4681,
+   "text": "[P]"
+  },
+  {
+   "index": 2060,
+   "offset": 4690,
+   "text": "8"
+  },
+  {
+   "index": 2066,
+   "offset": 4697,
+   "text": "\u0001\u0001p□"
+  },
+  {
+   "index": 2070,
+   "offset": 4706,
+   "text": "\u0004"
+  },
+  {
+   "index": 2071,
+   "offset": 4708,
+   "text": "¨"
+  },
+  {
+   "index": 2076,
+   "offset": 4714,
+   "text": "\u0001\u0002"
+  },
+  {
+   "index": 2077,
+   "offset": 4717,
+   "text": "[W]"
+  },
+  {
+   "index": 2079,
+   "offset": 4720,
+   "text": ""
+  },
+  {
+   "index": 2081,
+   "offset": 4723,
+   "text": "\u0002"
+  },
+  {
+   "index": 2083,
+   "offset": 4726,
+   "text": "\u000e"
+  },
+  {
+   "index": 2087,
+   "offset": 4732,
+   "text": "\u0005"
+  },
+  {
+   "index": 2089,
+   "offset": 4735,
+   "text": "[T]"
+  },
+  {
+   "index": 2091,
+   "offset": 4738,
+   "text": "[P]"
+  },
+  {
+   "index": 2095,
+   "offset": 4744,
+   "text": "ª"
+  },
+  {
+   "index": 2097,
+   "offset": 4747,
+   "text": "("
+  },
+  {
+   "index": 2099,
+   "offset": 4750,
+   "text": "\u0015"
+  },
+  {
+   "index": 2101,
+   "offset": 4753,
+   "text": "[V]"
+  },
+  {
+   "index": 2103,
+   "offset": 4756,
+   "text": "\u0014"
+  },
+  {
+   "index": 2107,
+   "offset": 4762,
+   "text": "*"
+  },
+  {
+   "index": 2111,
+   "offset": 4768,
+   "text": "\u0014"
+  },
+  {
+   "index": 2113,
+   "offset": 4771,
+   "text": "[U]"
+  },
+  {
+   "index": 2115,
+   "offset": 4774,
+   "text": "\u0004"
+  },
+  {
+   "index": 2117,
+   "offset": 4777,
+   "text": "("
+  },
+  {
+   "index": 2119,
+   "offset": 4780,
+   "text": "\u000e"
+  },
+  {
+   "index": 2121,
+   "offset": 4783,
+   "text": "□\u0002[P]"
+  },
+  {
+   "index": 2126,
+   "offset": 4793,
+   "text": "\u0006\u0006"
+  },
+  {
+   "index": 2127,
+   "offset": 4796,
+   "text": "``*"
+  },
+  {
+   "index": 2129,
+   "offset": 4801,
+   "text": ""
+  },
+  {
+   "index": 2134,
+   "offset": 4807,
+   "text": "\u0014"
+  },
+  {
+   "index": 2142,
+   "offset": 4816,
+   "text": "*"
+  },
+  {
+   "index": 2149,
+   "offset": 4825,
+   "text": "\u0004"
+  },
+  {
+   "index": 2151,
+   "offset": 4828,
+   "text": "\u0010"
+  },
+  {
+   "index": 2156,
+   "offset": 4834,
+   "text": ":"
+  },
+  {
+   "index": 2158,
+   "offset": 4837,
+   "text": "0"
+  },
+  {
+   "index": 2199,
+   "offset": 4879,
+   "text": "[P]"
+  },
+  {
+   "index": 2207,
+   "offset": 4888,
+   "text": "8"
+  },
+  {
+   "index": 2212,
+   "offset": 4894,
+   "text": "\u0001"
+  },
+  {
+   "index": 2214,
+   "offset": 4897,
+   "text": "酠8"
+  },
+  {
+   "index": 2218,
+   "offset": 4904,
+   "text": "\u0004"
+  },
+  {
+   "index": 2219,
+   "offset": 4906,
+   "text": "¨"
+  },
+  {
+   "index": 2224,
+   "offset": 4912,
+   "text": "\u0001\u0002"
+  },
+  {
+   "index": 2225,
+   "offset": 4915,
+   "text": "[W]"
+  },
+  {
+   "index": 2227,
+   "offset": 4918,
+   "text": ""
+  },
+  {
+   "index": 2229,
+   "offset": 4921,
+   "text": "\u0002"
+  },
+  {
+   "index": 2231,
+   "offset": 4924,
+   "text": "\u000e"
+  },
+  {
+   "index": 2235,
+   "offset": 4930,
+   "text": "\u0005"
+  },
+  {
+   "index": 2237,
+   "offset": 4933,
+   "text": "[T]"
+  },
+  {
+   "index": 2239,
+   "offset": 4936,
+   "text": "[P]"
+  },
+  {
+   "index": 2243,
+   "offset": 4942,
+   "text": "ª"
+  },
+  {
+   "index": 2245,
+   "offset": 4945,
+   "text": "("
+  },
+  {
+   "index": 2247,
+   "offset": 4948,
+   "text": "\u0015"
+  },
+  {
+   "index": 2249,
+   "offset": 4951,
+   "text": "[V]"
+  },
+  {
+   "index": 2251,
+   "offset": 4954,
+   "text": "\u0014"
+  },
+  {
+   "index": 2255,
+   "offset": 4960,
+   "text": "*"
+  },
+  {
+   "index": 2259,
+   "offset": 4966,
+   "text": "\u0014"
+  },
+  {
+   "index": 2261,
+   "offset": 4969,
+   "text": "[U]"
+  },
+  {
+   "index": 2263,
+   "offset": 4972,
+   "text": "\u0004"
+  },
+  {
+   "index": 2265,
+   "offset": 4975,
+   "text": "("
+  },
+  {
+   "index": 2267,
+   "offset": 4978,
+   "text": "\u000e"
+  },
+  {
+   "index": 2269,
+   "offset": 4981,
+   "text": "□\u0002[P]"
+  },
+  {
+   "index": 2274,
+   "offset": 4991,
+   "text": "\u0006\u0006"
+  },
+  {
+   "index": 2275,
+   "offset": 4994,
+   "text": "``*"
+  },
+  {
+   "index": 2277,
+   "offset": 4999,
+   "text": ""
+  },
+  {
+   "index": 2282,
+   "offset": 5005,
+   "text": "\u0014"
+  },
+  {
+   "index": 2290,
+   "offset": 5014,
+   "text": "*"
+  },
+  {
+   "index": 2297,
+   "offset": 5023,
+   "text": "\u0004"
+  },
+  {
+   "index": 2299,
+   "offset": 5026,
+   "text": "\u0010"
+  },
+  {
+   "index": 2304,
+   "offset": 5032,
+   "text": ":"
+  },
+  {
+   "index": 2306,
+   "offset": 5035,
+   "text": "0"
+  },
+  {
+   "index": 2339,
+   "offset": 5069,
+   "text": "ª"
+  },
+  {
+   "index": 2341,
+   "offset": 5072,
+   "text": "ª"
+  },
+  {
+   "index": 2343,
+   "offset": 5075,
+   "text": "ª"
+  },
+  {
+   "index": 2345,
+   "offset": 5078,
+   "text": "ª"
+  },
+  {
+   "index": 2359,
+   "offset": 5093,
+   "text": "ª"
+  },
+  {
+   "index": 2361,
+   "offset": 5096,
+   "text": "¨"
+  },
+  {
+   "index": 2380,
+   "offset": 5117,
+   "text": "ª"
+  },
+  {
+   "index": 2382,
+   "offset": 5120,
+   "text": "¨"
+  },
+  {
+   "index": 2401,
+   "offset": 5141,
+   "text": "ª"
+  },
+  {
+   "index": 2403,
+   "offset": 5144,
+   "text": "¨"
+  },
+  {
+   "index": 2408,
+   "offset": 5150,
+   "text": "*"
+  },
+  {
+   "index": 2422,
+   "offset": 5165,
+   "text": "ª"
+  },
+  {
+   "index": 2424,
+   "offset": 5168,
+   "text": "¨"
+  },
+  {
+   "index": 2429,
+   "offset": 5174,
+   "text": "*"
+  },
+  {
+   "index": 2443,
+   "offset": 5189,
+   "text": "ª"
+  },
+  {
+   "index": 2445,
+   "offset": 5192,
+   "text": "ª"
+  },
+  {
+   "index": 2447,
+   "offset": 5195,
+   "text": "ª"
+  },
+  {
+   "index": 2449,
+   "offset": 5198,
+   "text": "ª"
+  },
+  {
+   "index": 2464,
+   "offset": 5214,
+   "text": "ª"
+  },
+  {
+   "index": 2466,
+   "offset": 5217,
+   "text": "ª"
+  },
+  {
+   "index": 2468,
+   "offset": 5220,
+   "text": "ª"
+  },
+  {
+   "index": 2470,
+   "offset": 5223,
+   "text": "ª"
+  },
+  {
+   "index": 2483,
+   "offset": 5237,
+   "text": "ª"
+  },
+  {
+   "index": 2485,
+   "offset": 5240,
+   "text": "ª"
+  },
+  {
+   "index": 2487,
+   "offset": 5243,
+   "text": "ª"
+  },
+  {
+   "index": 2489,
+   "offset": 5246,
+   "text": "ª"
+  },
+  {
+   "index": 2547,
+   "offset": 5309,
+   "text": "¨"
+  },
+  {
+   "index": 2555,
+   "offset": 5318,
+   "text": "*"
+  },
+  {
+   "index": 2569,
+   "offset": 5333,
+   "text": "¨"
+  },
+  {
+   "index": 2577,
+   "offset": 5342,
+   "text": "*"
+  },
+  {
+   "index": 2591,
+   "offset": 5357,
+   "text": "ª"
+  },
+  {
+   "index": 2593,
+   "offset": 5360,
+   "text": "ª"
+  },
+  {
+   "index": 2595,
+   "offset": 5363,
+   "text": "ª"
+  },
+  {
+   "index": 2597,
+   "offset": 5366,
+   "text": "ª"
+  },
+  {
+   "index": 2612,
+   "offset": 5382,
+   "text": "ª"
+  },
+  {
+   "index": 2614,
+   "offset": 5385,
+   "text": "ª"
+  },
+  {
+   "index": 2616,
+   "offset": 5388,
+   "text": "ª"
+  },
+  {
+   "index": 2618,
+   "offset": 5391,
+   "text": "ª"
+  },
+  {
+   "index": 2631,
+   "offset": 5405,
+   "text": "ª"
+  },
+  {
+   "index": 2633,
+   "offset": 5408,
+   "text": "ª"
+  },
+  {
+   "index": 2635,
+   "offset": 5411,
+   "text": "ª"
+  },
+  {
+   "index": 2637,
+   "offset": 5414,
+   "text": "ª"
+  },
+  {
+   "index": 2663,
+   "offset": 5443,
+   "text": "\u0007"
+  },
+  {
+   "index": 2665,
+   "offset": 5446,
+   "text": "À"
+  },
+  {
+   "index": 2672,
+   "offset": 5455,
+   "text": "\u000f"
+  },
+  {
+   "index": 2673,
+   "offset": 5457,
+   "text": "\u0002à"
+  },
+  {
+   "index": 2674,
+   "offset": 5460,
+   "text": ""
+  },
+  {
+   "index": 2679,
+   "offset": 5467,
+   "text": "\u0007\u0007測À"
+  },
+  {
+   "index": 2683,
+   "offset": 5477,
+   "text": "¨"
+  },
+  {
+   "index": 2684,
+   "offset": 5479,
+   "text": "\u000f"
+  },
+  {
+   "index": 2686,
+   "offset": 5482,
+   "text": "à"
+  },
+  {
+   "index": 2689,
+   "offset": 5486,
+   "text": "*"
+  },
+  {
+   "index": 2691,
+   "offset": 5489,
+   "text": "\u0004\u0004\u0007"
+  },
+  {
+   "index": 2693,
+   "offset": 5494,
+   "text": "À"
+  },
+  {
+   "index": 2696,
+   "offset": 5498,
+   "text": "@@"
+  },
+  {
+   "index": 2697,
+   "offset": 5501,
+   "text": "□8"
+  },
+  {
+   "index": 2699,
+   "offset": 5506,
+   "text": "8"
+  },
+  {
+   "index": 2702,
+   "offset": 5510,
+   "text": "j@\u0006"
+  },
+  {
+   "index": 2704,
+   "offset": 5515,
+   "text": "ÿ"
+  },
+  {
+   "index": 2706,
+   "offset": 5518,
+   "text": "þ"
+  },
+  {
+   "index": 2708,
+   "offset": 5521,
+   "text": "À"
+  },
+  {
+   "index": 2711,
+   "offset": 5525,
+   "text": "ª"
+  },
+  {
+   "index": 2713,
+   "offset": 5528,
+   "text": "ª"
+  },
+  {
+   "index": 2715,
+   "offset": 5531,
+   "text": "ª"
+  },
+  {
+   "index": 2717,
+   "offset": 5534,
+   "text": "ª"
+  },
+  {
+   "index": 2732,
+   "offset": 5550,
+   "text": "ª"
+  },
+  {
+   "index": 2734,
+   "offset": 5553,
+   "text": "ª"
+  },
+  {
+   "index": 2736,
+   "offset": 5556,
+   "text": "ª"
+  },
+  {
+   "index": 2738,
+   "offset": 5559,
+   "text": "毚"
+  },
+  {
+   "index": 2739,
+   "offset": 5563,
+   "text": "嫈□竟竟閉鍇竟竟惇竟竟雩鍇竟竟惇竟竟雩鍇竟竟惇竟竟雩鍇竟竟惇竟竟雩"
+  },
+  {
+   "index": 2742,
+   "offset": 5632,
+   "text": ""
+  },
+  {
+   "index": 2745,
+   "offset": 5636,
+   "text": "\u0015[U][U][T]□□\u0010"
+  },
+  {
+   "index": 2747,
+   "offset": 5647,
+   "text": "\u0014款檣\u0011[P]\u0015[T]氈□\u0019A\u0015\u0004*□□\u0015[U]\u0004麩□\u0018"
+  },
+  {
+   "index": 2749,
+   "offset": 5679,
+   "text": "\u0004"
+  },
+  {
+   "index": 2750,
+   "offset": 5682,
+   "text": "□"
+  },
+  {
+   "index": 2752,
+   "offset": 5686,
+   "text": "@\u0014"
+  },
+  {
+   "index": 2755,
+   "offset": 5692,
+   "text": "[U][U][U][U]濬濡□□□□□□痘□□鄁軩□□\r菮菳□□□□□\u0007□"
+  },
+  {
+   "index": 2756,
+   "offset": 5746,
+   "text": "□à"
+  },
+  {
+   "index": 2757,
+   "offset": 5750,
+   "text": "□濬濡□□鶧[U][U]□□□□犿□□鄁疕□□□軷□□□?□□□□\u0007□"
+  },
+  {
+   "index": 2758,
+   "offset": 5810,
+   "text": "□"
+  },
+  {
+   "index": 2759,
+   "offset": 5814,
+   "text": "□鶧[U][U]□□"
+  },
+  {
+   "index": 2762,
+   "offset": 5828,
+   "text": "□媸\b\u0003□\u0003"
+  },
+  {
+   "index": 2764,
+   "offset": 5840,
+   "text": "□\u0003À"
+  },
+  {
+   "index": 2765,
+   "offset": 5845,
+   "text": "\u001a\u0007□x\u0003À"
+  },
+  {
+   "index": 2766,
+   "offset": 5853,
+   "text": "ð"
+  },
+  {
+   "index": 2768,
+   "offset": 5856,
+   "text": "\u0001à"
+  },
+  {
+   "index": 2770,
+   "offset": 5860,
+   "text": "\u0001□□"
+  },
+  {
+   "index": 2771,
+   "offset": 5866,
+   "text": "□□\u001c□\u0018\f\u0001□\u001c"
+  },
+  {
+   "index": 2773,
+   "offset": 5883,
+   "text": "<[U][U][U][U]濬濡À"
+  },
+  {
+   "index": 2775,
+   "offset": 5895,
+   "text": "\u0001□□□□□□□□□□@\u0007□□□□□□□□□□□□□"
+  },
+  {
+   "index": 2777,
+   "offset": 5947,
+   "text": "\u0003□□鶧[U][U]"
+  },
+  {
+   "index": 2779,
+   "offset": 5959,
+   "text": "\u0003□□□□□□□□□□□□@\u0007□□□□□□□□□□□À"
+  },
+  {
+   "index": 2781,
+   "offset": 6011,
+   "text": "\u0001□□"
+  },
+  {
+   "index": 2784,
+   "offset": 6020,
+   "text": "\u0015[U][U][T]□□\u0010"
+  },
+  {
+   "index": 2786,
+   "offset": 6031,
+   "text": "\u0014款□\u0011[P][T]\u0014氈□\u0019A[T]\u0014*□\u0018\u0019\u0015[T]\u0014麩"
+  },
+  {
+   "index": 2788,
+   "offset": 6060,
+   "text": "\u0018"
+  },
+  {
+   "index": 2790,
+   "offset": 6063,
+   "text": "\u0014"
+  },
+  {
+   "index": 2791,
+   "offset": 6066,
+   "text": "□"
+  },
+  {
+   "index": 2793,
+   "offset": 6070,
+   "text": "[P]\u0004"
+  },
+  {
+   "index": 2796,
+   "offset": 6076,
+   "text": "[U][U][U][U]濬濡□□□□□□痘□□□軩□□=菮□□|=□"
+  },
+  {
+   "index": 2797,
+   "offset": 6123,
+   "text": "\u0007□□°"
+  },
+  {
+   "index": 2798,
+   "offset": 6130,
+   "text": "□à"
+  },
+  {
+   "index": 2799,
+   "offset": 6134,
+   "text": "□濬濡□□鶧[U][U]□□□□犿□□□疕□□□軷□□=□|?□"
+  },
+  {
+   "index": 2800,
+   "offset": 6187,
+   "text": "\u0005□□ð"
+  },
+  {
+   "index": 2801,
+   "offset": 6194,
+   "text": "□"
+  },
+  {
+   "index": 2802,
+   "offset": 6198,
+   "text": "□鶧[U][U]□□"
+  },
+  {
+   "index": 2805,
+   "offset": 6212,
+   "text": "\u0015[U][U][T]□□\u0010"
+  },
+  {
+   "index": 2807,
+   "offset": 6223,
+   "text": "\u0004款□\u0011[P][E]\u0004氈□\u0019A[P][T]*□\b\u0019\u0015[U]\u0004麩□\u0018"
+  },
+  {
+   "index": 2809,
+   "offset": 6255,
+   "text": "\u0004"
+  },
+  {
+   "index": 2810,
+   "offset": 6258,
+   "text": "□"
+  },
+  {
+   "index": 2812,
+   "offset": 6262,
+   "text": "@\u0014"
+  },
+  {
+   "index": 2815,
+   "offset": 6268,
+   "text": "[U][U][U][U]濬濡□□□□□□痘□□嘽軩□□}菮□□□□□□\u0007□"
+  },
+  {
+   "index": 2816,
+   "offset": 6322,
+   "text": "□à"
+  },
+  {
+   "index": 2817,
+   "offset": 6326,
+   "text": "□濬濡□□鶧[U][U]□□□□犿□□□疕嘾□□軷□□\r□□□□□\u0007□"
+  },
+  {
+   "index": 2818,
+   "offset": 6386,
+   "text": "□"
+  },
+  {
+   "index": 2819,
+   "offset": 6390,
+   "text": "□鶧[U][U]□□"
+  },
+  {
+   "index": 2822,
+   "offset": 6404,
+   "text": "\u0015[U][U][T]□□\u0010"
+  },
+  {
+   "index": 2824,
+   "offset": 6415,
+   "text": "\u0004款\u0002□[P]\u0005\u0004氈擰\u0019A[U]\u0014*□\u0018\u0019\u0015[Q][T]麩想\u0018"
+  },
+  {
+   "index": 2826,
+   "offset": 6447,
+   "text": "\u0014"
+  },
+  {
+   "index": 2827,
+   "offset": 6450,
+   "text": ""
+  },
+  {
+   "index": 2831,
+   "offset": 6455,
+   "text": "\u0004"
+  },
+  {
+   "index": 2834,
+   "offset": 6460,
+   "text": "[U][U][U][U]濬濡□□□□□□痘\u0007□□□□□□\u001d菮□□□□□□魈°"
+  },
+  {
+   "index": 2835,
+   "offset": 6514,
+   "text": "□à"
+  },
+  {
+   "index": 2837,
+   "offset": 6519,
+   "text": "\u0005濬濡□□鶧[U][U]□□□□犿□□\u0007□□□□□□\u001e□}□□□□□餥ð"
+  },
+  {
+   "index": 2838,
+   "offset": 6578,
+   "text": "□"
+  },
+  {
+   "index": 2840,
+   "offset": 6583,
+   "text": "\u0007鶧[U][U]□□"
+  },
+  {
+   "index": 2843,
+   "offset": 6596,
+   "text": "\u0015[U][U][T]□□\u0018"
+  },
+  {
+   "index": 2845,
+   "offset": 6607,
+   "text": "\u0014□(\u0018\u0018[P][P][T]濯□\u0019[Q][P][T]*８\u0018\u0019\u0015[P][T]□□\u0018"
+  },
+  {
+   "index": 2847,
+   "offset": 6639,
+   "text": "\u0014¨"
+  },
+  {
+   "index": 2848,
+   "offset": 6642,
+   "text": "xx\u0010"
+  },
+  {
+   "index": 2849,
+   "offset": 6646,
+   "text": "@\u0004"
+  },
+  {
+   "index": 2852,
+   "offset": 6652,
+   "text": "[U][U][U][U]濬濡□□□□□□忉x□x}郿□□}詑□□□□□□x}¸"
+  },
+  {
+   "index": 2853,
+   "offset": 6706,
+   "text": "xð"
+  },
+  {
+   "index": 2854,
+   "offset": 6710,
+   "text": "@\r濬濡□□鶧[U][U]□□□□蚔□□x}衱x□□軩□槱}蛫□□□□x_ø"
+  },
+  {
+   "index": 2855,
+   "offset": 6770,
+   "text": "x}°"
+  },
+  {
+   "index": 2856,
+   "offset": 6774,
+   "text": "@\u000f鶧[U][U]□□"
+  },
+  {
+   "index": 2863,
+   "offset": 6792,
+   "text": ""
+  },
+  {
+   "index": 2865,
+   "offset": 6795,
+   "text": "@"
+  },
+  {
+   "index": 2869,
+   "offset": 6800,
+   "text": ""
+  },
+  {
+   "index": 2876,
+   "offset": 6808,
+   "text": "□"
+  },
+  {
+   "index": 2882,
+   "offset": 6817,
+   "text": "\u0001"
+  },
+  {
+   "index": 2884,
+   "offset": 6820,
+   "text": "\u0004"
+  },
+  {
+   "index": 2886,
+   "offset": 6823,
+   "text": "@"
+  },
+  {
+   "index": 2893,
+   "offset": 6832,
+   "text": ""
+  },
+  {
+   "index": 2896,
+   "offset": 6836,
+   "text": "\u0002"
+  },
+  {
+   "index": 2898,
+   "offset": 6839,
+   "text": ""
+  },
+  {
+   "index": 2901,
+   "offset": 6844,
+   "text": "[U][U][U][U]濬濡À"
+  },
+  {
+   "index": 2903,
+   "offset": 6855,
+   "text": "\u0001"
+  },
+  {
+   "index": 2905,
+   "offset": 6859,
+   "text": "□□□\u0001"
+  },
+  {
+   "index": 2906,
+   "offset": 6867,
+   "text": "□"
+  },
+  {
+   "index": 2907,
+   "offset": 6871,
+   "text": "\u0001□□@\u0015[P]\u0001□□□"
+  },
+  {
+   "index": 2908,
+   "offset": 6887,
+   "text": "□□□"
+  },
+  {
+   "index": 2910,
+   "offset": 6895,
+   "text": "□"
+  },
+  {
+   "index": 2911,
+   "offset": 6898,
+   "text": "\u0001\u000bÀ"
+  },
+  {
+   "index": 2913,
+   "offset": 6903,
+   "text": "\u0001"
+  },
+  {
+   "index": 2915,
+   "offset": 6907,
+   "text": "\u0003□□鶧[U][U]"
+  },
+  {
+   "index": 2917,
+   "offset": 6919,
+   "text": "\u0003Ï"
+  },
+  {
+   "index": 2919,
+   "offset": 6923,
+   "text": "□□烘\u0001"
+  },
+  {
+   "index": 2920,
+   "offset": 6931,
+   "text": "□□浮\u0003□□[P]\u0002@\u0003□"
+  },
+  {
+   "index": 2922,
+   "offset": 6951,
+   "text": "□□柢"
+  },
+  {
+   "index": 2924,
+   "offset": 6959,
+   "text": "□□柄"
+  },
+  {
+   "index": 2926,
+   "offset": 6967,
+   "text": "[C]À"
+  },
+  {
+   "index": 2928,
+   "offset": 6971,
+   "text": "\u0001□□"
+  },
+  {
+   "index": 2931,
+   "offset": 6980,
+   "text": "\u0015[U][U][T]□□\u0010"
+  },
+  {
+   "index": 2933,
+   "offset": 6991,
+   "text": "\u0014款□\u0011[P]\u0005\u0004氈{LF}□A\u0005\u0004*□□\u0015\u0005\u0004麩□\u0018"
+  },
+  {
+   "index": 2935,
+   "offset": 7023,
+   "text": "\u0004"
+  },
+  {
+   "index": 2936,
+   "offset": 7026,
+   "text": "□"
+  },
+  {
+   "index": 2938,
+   "offset": 7030,
+   "text": "[P][T]"
+  },
+  {
+   "index": 2941,
+   "offset": 7036,
+   "text": "[U][U][U][U]濬濡□□□□□□痘□□□軩\u000f□□□□□?\u000f□□□□□"
+  },
+  {
+   "index": 2942,
+   "offset": 7090,
+   "text": "□à"
+  },
+  {
+   "index": 2943,
+   "offset": 7094,
+   "text": "□濬濡□□鶧[U][U]□□□□犿□□□疕□□\u000f□□□□□?\u000f□□□□□"
+  },
+  {
+   "index": 2944,
+   "offset": 7154,
+   "text": "□"
+  },
+  {
+   "index": 2945,
+   "offset": 7158,
+   "text": "□鶧[U][U]□□"
+  },
+  {
+   "index": 2948,
+   "offset": 7172,
+   "text": "\u0015[U][U][T]□兙\u0010"
+  },
+  {
+   "index": 2950,
+   "offset": 7183,
+   "text": "\u0014□*\u0018\u0018\u0014\u0014\u0014□*\u0018\u0018\u0014\u0014\u0014*{LF}\u0002\u0018\u0018\u0015[T]\u0014□*\u0018\u0018"
+  },
+  {
+   "index": 2952,
+   "offset": 7215,
+   "text": "\u0014□<x\u0010\u0001\u0001[T]"
+  },
+  {
+   "index": 2955,
+   "offset": 7228,
+   "text": "[U][U][U][U]濬濡□□□□□\u001c}□>?□>\u001d□>\u001f~\u001e\u001c\u001d□\u0002\u001e□□□>?□\u001e=□<□兣濬濡□□鶧[U][U]□□□兣□\u001c_□>=□>\u001f□>\u001d□\u001c\u001e~\u001f\u0002\u001d□□□>=□\u001e\u001f□<}□□鶧[U][U]□□"
+  },
+  {
+   "index": 2958,
+   "offset": 7364,
+   "text": "\u0015[U][U][T]□□\u0010"
+  },
+  {
+   "index": 2960,
+   "offset": 7375,
+   "text": "\u0014□*\u0018\u0018\u0014\u0014\u0014□"
+  },
+  {
+   "index": 2961,
+   "offset": 7387,
+   "text": "\u0018\u0018\u0015A[T]*{LF}□\u0018\u0014\u0014\u0014□*\u0018\u0018"
+  },
+  {
+   "index": 2963,
+   "offset": 7407,
+   "text": "\u0014□>8\u0010\u0001"
+  },
+  {
+   "index": 2964,
+   "offset": 7415,
+   "text": "[T]"
+  },
+  {
+   "index": 2967,
+   "offset": 7420,
+   "text": "[U][U][U][U]濬濡□□□□□>=□?□\u001e=□\u0004~\u001f瑏□□□<\u001d□\u001f□\u001d□>?□□濬濡□□鶧[U][U]□□□□□>\u001f□=□\u001e?□\u0004}□□~\u001f□□<\u001f□\u001d□\u001f□>=□□鶧[U][U]□□"
+  },
+  {
+   "index": 2970,
+   "offset": 7556,
+   "text": "\u0015[U][U][T]□"
+  },
+  {
+   "index": 2971,
+   "offset": 7563,
+   "text": "\b\u0018"
+  },
+  {
+   "index": 2973,
+   "offset": 7567,
+   "text": "\u0004□*□\u0004[U]\u0014□□\u0019\u0005[T][T]*{LF}駐\u0019\u0005[P][T]□棍\u0018"
+  },
+  {
+   "index": 2975,
+   "offset": 7599,
+   "text": "\u0014□□\u0010\u0001[P][T]"
+  },
+  {
+   "index": 2978,
+   "offset": 7612,
+   "text": "[U][U][U][U]濬濡□□菮"
+  },
+  {
+   "index": 2979,
+   "offset": 7627,
+   "text": "\u000f□"
+  },
+  {
+   "index": 2980,
+   "offset": 7631,
+   "text": "□□\u000e□□□\u000f□□□□□□□□□□□□□濬濡□□鶧[U][U]□□□"
+  },
+  {
+   "index": 2981,
+   "offset": 7691,
+   "text": "□"
+  },
+  {
+   "index": 2982,
+   "offset": 7695,
+   "text": "\u000f□您\u000e□□□□□\u000f□□□□□□□□□□□鶧[U][U]□□"
+  },
+  {
+   "index": 2985,
+   "offset": 7748,
+   "text": "□媸"
+  },
+  {
+   "index": 2986,
+   "offset": 7754,
+   "text": "\u0001□0"
+  },
+  {
+   "index": 2987,
+   "offset": 7760,
+   "text": "蚻□"
+  },
+  {
+   "index": 2988,
+   "offset": 7765,
+   "text": "\u000f"
+  },
+  {
+   "index": 2989,
+   "offset": 7767,
+   "text": "`□\u0002@"
+  },
+  {
+   "index": 2990,
+   "offset": 7773,
+   "text": "ñ"
+  },
+  {
+   "index": 2992,
+   "offset": 7776,
+   "text": "\u0001à"
+  },
+  {
+   "index": 2994,
+   "offset": 7780,
+   "text": "\u0001□x"
+  },
+  {
+   "index": 2995,
+   "offset": 7786,
+   "text": "0|"
+  },
+  {
+   "index": 2996,
+   "offset": 7789,
+   "text": "@b\u001c□\f\f\u0001"
+  },
+  {
+   "index": 2997,
+   "offset": 7799,
+   "text": ""
+  },
+  {
+   "index": 2999,
+   "offset": 7803,
+   "text": "<[U][U][U][U]濬濡À"
+  },
+  {
+   "index": 3001,
+   "offset": 7815,
+   "text": "\u0001□□□□兙\u001f□□﹚"
+  },
+  {
+   "index": 3002,
+   "offset": 7834,
+   "text": "□\u0003□□□À"
+  },
+  {
+   "index": 3003,
+   "offset": 7846,
+   "text": "﹛□□□﹚□\u0003□□"
+  },
+  {
+   "index": 3005,
+   "offset": 7867,
+   "text": "\u0003□□鶧[U][U]"
+  },
+  {
+   "index": 3007,
+   "offset": 7879,
+   "text": "\u0003□□□□獂\u000f﹛□□"
+  },
+  {
+   "index": 3008,
+   "offset": 7898,
+   "text": "\u000f﹚\u0003□@\u0003□"
+  },
+  {
+   "index": 3009,
+   "offset": 7910,
+   "text": "\u000f□□﹛□□□\u0001□□À"
+  },
+  {
+   "index": 3011,
+   "offset": 7931,
+   "text": "\u0001□□"
+  },
+  {
+   "index": 3014,
+   "offset": 7940,
+   "text": "\u0015[U][U][T]□戠\u0010"
+  },
+  {
+   "index": 3016,
+   "offset": 7951,
+   "text": "\u0014□(\u0018\u0018\u0014\u0014\u0014□*□\u0014"
+  },
+  {
+   "index": 3017,
+   "offset": 7967,
+   "text": "[T]*\b\b\u0018\u0018\u0014\u0014\u0014□*\u0018\u0018"
+  },
+  {
+   "index": 3019,
+   "offset": 7983,
+   "text": "\u0014□\u001c8\u0010\u0001@[T]"
+  },
+  {
+   "index": 3022,
+   "offset": 7996,
+   "text": "[U][U][U][U]濬濡□□□□□\u001e=□<\u001f□>=□?□\u001c }□\u001c>□>\u001d□>\u001f□>\u001d□\u001c?□揅濬濡□□鶧[U][U]□□□揅□\u001e\u001f□<\u001d□>?□?□\u001c ~~\u001c\u001c=□>\u001f□>\u001d□>\u001f□\u001c=□□鶧[U][U]□□"
+  },
+  {
+   "index": 3025,
+   "offset": 8132,
+   "text": "\u0015[U][U][T]□"
+  },
+  {
+   "index": 3026,
+   "offset": 8139,
+   "text": "8\u0010"
+  },
+  {
+   "index": 3028,
+   "offset": 8143,
+   "text": "\u0014□檣\u0018\u0014[U][T]□□\u0018\u0014[T]\u0014*{LF}□\u0018\u0015[T]\u0014□*\u0018\u0018"
+  },
+  {
+   "index": 3030,
+   "offset": 8175,
+   "text": "\u0014□<8\u0010\u0001"
+  },
+  {
+   "index": 3031,
+   "offset": 8183,
+   "text": "[T]"
+  },
+  {
+   "index": 3034,
+   "offset": 8188,
+   "text": "[U][U][U][U]濬濡□□□"
+  },
+  {
+   "index": 3035,
+   "offset": 8203,
+   "text": "?□"
+  },
+  {
+   "index": 3036,
+   "offset": 8207,
+   "text": "□\u001e□□□□□~\u001e|=□□□□□>\u001f□\u001e\u001d□<?□□濬濡□□鶧[U][U]□□□"
+  },
+  {
+   "index": 3037,
+   "offset": 8267,
+   "text": "=□"
+  },
+  {
+   "index": 3038,
+   "offset": 8271,
+   "text": "□\u001e□□□□□□|>~\u001e□□□□>\u001d□\u001e\u001f□<=□□鶧[U][U]□□"
+  },
+  {
+   "index": 3041,
+   "offset": 8324,
+   "text": "\u0015[U][U][T]□□\u0010"
+  },
+  {
+   "index": 3043,
+   "offset": 8335,
+   "text": "\u0014□□\u0018\u0015@[T]□□\u0018\u0015\u0010[T]*{LF}(\u0018\u0018\u0014[P][T]□"
+  },
+  {
+   "index": 3044,
+   "offset": 8363,
+   "text": "\b\u0018"
+  },
+  {
+   "index": 3046,
+   "offset": 8367,
+   "text": "\u0014□□\u0010\u0001@\u0014"
+  },
+  {
+   "index": 3049,
+   "offset": 8380,
+   "text": "[U][U][U][U]濬濡□□□□□□□□□□□□~\u001f□□x~□□□"
+  },
+  {
+   "index": 3050,
+   "offset": 8427,
+   "text": "\u000f□□□□□□濬濡□□鶧[U][U]□□□□□□□□□□□□□□~\u001fx}□□□"
+  },
+  {
+   "index": 3051,
+   "offset": 8491,
+   "text": "□□□□□□鶧[U][U]□□"
+  },
+  {
+   "index": 3054,
+   "offset": 8516,
+   "text": "\u0015[U][U][T]□戠\u0010"
+  },
+  {
+   "index": 3056,
+   "offset": 8527,
+   "text": "\u0014□{LF}\u0018\u0018\u0015\u0014\u0014□□\u0018\u0015A[T]*{LF}□\u0018\u0015[T]\u0014□*\u0018\u0018"
+  },
+  {
+   "index": 3058,
+   "offset": 8559,
+   "text": "\u0014□<8\u0010\u0001"
+  },
+  {
+   "index": 3059,
+   "offset": 8567,
+   "text": "[T]"
+  },
+  {
+   "index": 3062,
+   "offset": 8572,
+   "text": "[U][U][U][U]濬濡□□□□□<=□\u001e?□\u001e=□□~\u001f瑏□□□□□>\u001f□\u001e\u001d□<?□□濬濡□□鶧[U][U]□□□揅□<\u001f□\u001e=□\u001e?□□□□~\u001f□□□□>\u001d□\u001e\u001f□<=□□鶧[U][U]□□"
+  },
+  {
+   "index": 3069,
+   "offset": 8712,
+   "text": "□"
+  },
+  {
+   "index": 3071,
+   "offset": 8717,
+   "text": "篣"
+  },
+  {
+   "index": 3072,
+   "offset": 8720,
+   "text": "□"
+  },
+  {
+   "index": 3073,
+   "offset": 8724,
+   "text": "\b"
+  },
+  {
+   "index": 3075,
+   "offset": 8727,
+   "text": "\u0010□\u0004"
+  },
+  {
+   "index": 3081,
+   "offset": 8737,
+   "text": "x"
+  },
+  {
+   "index": 3082,
+   "offset": 8740,
+   "text": "\b篣\u0010□"
+  },
+  {
+   "index": 3087,
+   "offset": 8752,
+   "text": "□\u0004"
+  },
+  {
+   "index": 3092,
+   "offset": 8760,
+   "text": ""
+  },
+  {
+   "index": 3095,
+   "offset": 8764,
+   "text": "[U][U][U][U]濬濡Ø"
+  },
+  {
+   "index": 3097,
+   "offset": 8775,
+   "text": "\u0019□\u001e\u000b緷;\u0011□\u001a3潓"
+  },
+  {
+   "index": 3098,
+   "offset": 8791,
+   "text": "\u0011"
+  },
+  {
+   "index": 3100,
+   "offset": 8795,
+   "text": "[K][L]"
+  },
+  {
+   "index": 3102,
+   "offset": 8799,
+   "text": "1□\u001e[J]緷;\u0011□\u001a3È"
+  },
+  {
+   "index": 3103,
+   "offset": 8814,
+   "text": "!\u0011"
+  },
+  {
+   "index": 3105,
+   "offset": 8819,
+   "text": "Ø"
+  },
+  {
+   "index": 3107,
+   "offset": 8823,
+   "text": "\u0019"
+  },
+  {
+   "index": 3109,
+   "offset": 8827,
+   "text": "\u0003□□鶧[U][U]"
+  },
+  {
+   "index": 3111,
+   "offset": 8839,
+   "text": "\u001b懖\u001e\t□;\u0013嫳\u001e!□3\u0013□\b[I]"
+  },
+  {
+   "index": 3113,
+   "offset": 8863,
+   "text": "2[R]x\u001e[I]□;\u0013嫳\u001e!□3\u0013□\b\t"
+  },
+  {
+   "index": 3115,
+   "offset": 8887,
+   "text": "{ESC:1bc0}"
+  },
+  {
+   "index": 3117,
+   "offset": 8891,
+   "text": "\u0001□□"
+  },
+  {
+   "index": 3120,
+   "offset": 8900,
+   "text": "\u0015[U][U][T]□僆\u0010"
+  },
+  {
+   "index": 3122,
+   "offset": 8911,
+   "text": "\u0014□{LF}\b\u0018\u0015\u0015\u0004□□\u0018\u0015[T]\u0014*{LF}駐\u0018\u0015[Q][T]□□\u0018"
+  },
+  {
+   "index": 3124,
+   "offset": 8943,
+   "text": "\u0004□"
+  },
+  {
+   "index": 3125,
+   "offset": 8947,
+   "text": "\b\u0010"
+  },
+  {
+   "index": 3127,
+   "offset": 8951,
+   "text": "\u0004"
+  },
+  {
+   "index": 3130,
+   "offset": 8956,
+   "text": "[U][U][U][U]濬濡□□□□□\u001e\u001d□\u000f\u000f□"
+  }
+ ],
+ "empty_records": 2349
+}

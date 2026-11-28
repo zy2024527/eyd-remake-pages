@@ -1,0 +1,7 @@
+{
+ "source": "YOUJUTU.DAT",
+ "size": 4024,
+ "status": "结构未破解(docs/formats-findings.md §4)",
+ "head_hex": "d5555555bfffffffff1ff8fdb01f80dffe1ff0fdbe1ff0fffe1ff0fdbe1ff0fe7e1ff0fdbe1ff0fffe1ff0fdba1ff0dffe1ff0fdb003801fd5555555ffffffff",
+ "records_guess": "TODO"
+}
