@@ -207,6 +207,11 @@ window.addEventListener('keydown', (e) => {
   if (state.screen === 'save') {
     if (e.key === 'ArrowUp') { state.saveSel = ((state.saveSel | 0) + 3) % 4; }
     else if (e.key === 'ArrowDown') { state.saveSel = ((state.saveSel | 0) + 1) % 4; }
+    else if (e.key === 'Enter') {
+      // 第 4 行「中斷」→ 回選單;选槽(0..2)→ 进地图(读档/存档后续语义在第 11 步)
+      state.screen = ((state.saveSel | 0) === 3) ? 'menu' : 'map';
+    }
+    else if (e.key === 'Escape') { state.screen = 'menu'; }
     e.preventDefault();
     return;
   }
@@ -232,8 +237,8 @@ window.addEventListener('keydown', (e) => {
       const op = ops.find((o) => o.x === c.x && o.y === c.y);
       if (c.y === 172 && c.x === 448) state.screen = 'map';       // 結束
       else if (c.y === 172) { /* 前頁/後頁:第二页字表未解(开放) */ }
-      else if (op && op.ch && !op.ch.startsWith('bmp:') && state.ngName.length < 2) {
-        state.ngName += op.ch;   // 名字 ≤2 字(实机:面板名字格 = 3 固定「一」+ 2 字名)
+      else if (op && op.ch && !op.ch.startsWith('bmp:') && state.ngName.length < 5) {
+        state.ngName += op.ch;   // 名字 ≤5 字(实机 v3 钉死:名字行 5 槽 x=241+16k)
       }
     }
     e.preventDefault();
@@ -243,9 +248,13 @@ window.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowUp') state.sel = (state.sel + 2) % 3;
     else if (e.key === 'ArrowDown') state.sel = (state.sel + 1) % 3;
     else if (e.key === 'Enter') {
-      const msgs = ['開始新的遊戲(人物創建在第 8 步)', '讀檔進度檔案(存檔系統在第 11 步)', '製作進度檔案(存檔系統在第 11 步)'];
-      state.flash = msgs[state.sel];
-      state.screen = 'flash';
+      if (state.sel === 0) {                       // 開始新的遊戲 → 人物創建(選字格取名)
+        state.ng = null; state.ngName = '';
+        state.screen = 'namegrid';
+      } else {                                     // 讀檔/製作 進度檔案 → 存檔屏(3 槽 + 中斷)
+        state.saveSel = 0;
+        state.screen = 'save';
+      }
     }
     e.preventDefault();
   }
