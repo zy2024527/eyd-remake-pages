@@ -189,3 +189,23 @@ SDATA.CIM      6507 字节   ≡  槽 1 (md5 完全相同)
 | 28-29 | 等級 | 1 |
 | 18/20/22/24 | 属性×4 | 槽0: 20/17/29/62  槽1: 18/13/15/45 |
 | 6497 | 已存档标志 | 槽0=02 / 槽1,2=00 |
+
+## 附录:城镇屏 JS 重制与逐像素验证(工具链)
+
+- **tools/extract_town.py**(通用):
+  - 字模掩码哈希滑窗反查(STDCP12 16×11 + ASCII 8×11 两套),对参考帧所有色位扫描 →
+    `assets/data/town_screen.json`(op 列表 + sprites)+ `assets/gfx/town_chrome.png`(静态底)+
+    `assets/gfx/town/{portrait,item_icon,cursor}.png`;
+  - **断言 chrome + 回放 == 参考帧(0 px)** 才落盘。
+- 三个踩坑(均已固化在工具里):
+  1. **擦除填色不能取格内主色** —— 密笔画字(體/擊)前景占比过半,会把底色填成前景色;
+     改为"除前景外的主色"。
+  2. **atlas 里的制表符/块元素(▇█▔＿…)必须排除出匹配集** —— 黄条边缘/白色虚线会假命中,
+     一次误匹配就抹掉整行虚线。按 Unicode 名(BLOCK/BOX DRAWINGS/DASH/…黑名单。
+  3. ASCII 窗口与任一 CJK 格**重叠**(不要只查嵌套)即弃 —— 子图案假匹配。
+- **js/town.js**:chrome + sprites + 79 个 op 逐字回放(font.draw),挂进 main.js `?screen=town`。
+- **tools/verify_screens.sh**:五屏回归(title/password/menu/map/town)vs `assets/refs/`。
+  - 结果: title/password/menu/town **0.00%**,map **0.34%**(角色精灵动态区)。
+  - **截图管线必须加 `--virtual-time-budget=8000`**:不加会因模块 async 加载竞态拍到
+    全黑帧,误报 41.6% 差异(纯黑 vs 参考帧的固定比例)。
+  - 参考帧此前只在 /tmp/eydrun(易失),已全部收进 `assets/refs/` 固化。

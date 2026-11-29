@@ -3,6 +3,7 @@
 // 布局/配色全部取自 DOSBox-X 实机截图度量(docs/runtime-notes.md)
 import { GameFont } from './font.js';
 import { MapScreen } from './map.js';
+import { TownScreen } from './town.js';
 
 const W = 640, H = 200;
 const canvas = document.getElementById('screen');
@@ -36,6 +37,7 @@ const L = {
 
 const font = new GameFont();
 const mapScreen = new MapScreen();
+const townScreen = new TownScreen();
 let logoImg = null;
 const state = { screen: 'title', sel: 0, blink: 0, flash: null };
 // 测试钩子:?screen=title|password|menu|flash&sel=0..2 便于无头截图验证
@@ -153,6 +155,11 @@ function drawMap() {
   mapScreen.draw(ctx, font);
 }
 
+// 城镇屏(第 8 步):实机帧逐像素抄录(tools/extract_town.py,chrome+回放断言 0 px)
+function drawTown() {
+  townScreen.draw(ctx, font);
+}
+
 function render() {
   state.blink = (state.blink + 1) % 60;
   if (state.screen === 'title') drawTitle();
@@ -160,6 +167,7 @@ function render() {
   else if (state.screen === 'menu') drawMenu();
   else if (state.screen === 'flash') drawFlash();
   else if (state.screen === 'map') drawMap();
+  else if (state.screen === 'town') drawTown();
   requestAnimationFrame(render);
 }
 
@@ -169,6 +177,7 @@ window.addEventListener('keydown', (e) => {
   if (state.screen === 'password') { state.screen = 'menu'; return; }
   if (state.screen === 'flash') { state.screen = 'menu'; return; }
   if (state.screen === 'map') { e.preventDefault(); return; }
+  if (state.screen === 'town') { e.preventDefault(); return; }
   if (state.screen === 'menu') {
     if (e.key === 'ArrowUp') state.sel = (state.sel + 2) % 3;
     else if (e.key === 'ArrowDown') state.sel = (state.sel + 1) % 3;
@@ -191,4 +200,5 @@ logoImg = await new Promise((res, rej) => {
   im.src = '../assets/gfx/npk/LOGO.png';
 });
 await mapScreen.load('../assets');
+await townScreen.load('../assets');
 render();

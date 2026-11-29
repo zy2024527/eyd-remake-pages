@@ -1,0 +1,585 @@
+{
+ "source": "assets/refs/town_menu.png (DOSBox-X 实机帧逐像素抄录)",
+ "note": "portrait/item_icon/cursor 为动态内容,当前自参考帧裁出,待 KAOGRP/CHARAGRP 解出后换数据源",
+ "ops": [
+  {
+   "t": "cjk",
+   "x": 48,
+   "y": 22,
+   "ch": "客",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 96,
+   "y": 22,
+   "ch": "棧",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 208,
+   "y": 28,
+   "ch": "這",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 224,
+   "y": 28,
+   "ch": "只",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 240,
+   "y": 28,
+   "ch": "是",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 256,
+   "y": 28,
+   "ch": "一",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 272,
+   "y": 28,
+   "ch": "點",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 288,
+   "y": 28,
+   "ch": "小",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 304,
+   "y": 28,
+   "ch": "事",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 320,
+   "y": 31,
+   "ch": "。",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 136,
+   "y": 56,
+   "ch": "友",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 152,
+   "y": 56,
+   "ch": "好",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 168,
+   "y": 56,
+   "ch": ":",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 192,
+   "y": 56,
+   "ch": "0",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 48,
+   "y": 92,
+   "ch": "住",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 80,
+   "y": 92,
+   "ch": "宿",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 48,
+   "y": 104,
+   "ch": "會",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 80,
+   "y": 104,
+   "ch": "面",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 48,
+   "y": 116,
+   "ch": "存",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 80,
+   "y": 116,
+   "ch": "檔",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 48,
+   "y": 128,
+   "ch": "分",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 80,
+   "y": 128,
+   "ch": "別",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 48,
+   "y": 140,
+   "ch": "離",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 80,
+   "y": 140,
+   "ch": "開",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 112,
+   "y": 96,
+   "ch": "查",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 144,
+   "y": 96,
+   "ch": "看",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 112,
+   "y": 108,
+   "ch": "結",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 144,
+   "y": 108,
+   "ch": "盟",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 112,
+   "y": 120,
+   "ch": "交",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 144,
+   "y": 120,
+   "ch": "談",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 112,
+   "y": 132,
+   "ch": "攻",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 144,
+   "y": 132,
+   "ch": "擊",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 112,
+   "y": 144,
+   "ch": "告",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 144,
+   "y": 144,
+   "ch": "辭",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 192,
+   "y": 108,
+   "ch": "目",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 224,
+   "y": 108,
+   "ch": "的",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 192,
+   "y": 120,
+   "ch": "情",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 224,
+   "y": 120,
+   "ch": "報",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 192,
+   "y": 132,
+   "ch": "工",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 224,
+   "y": 132,
+   "ch": "作",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 192,
+   "y": 144,
+   "ch": "信",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 224,
+   "y": 144,
+   "ch": "長",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 488,
+   "y": 17,
+   "ch": "年",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 520,
+   "y": 17,
+   "ch": "月",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 560,
+   "y": 17,
+   "ch": "日",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 456,
+   "y": 17,
+   "ch": "1",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 464,
+   "y": 17,
+   "ch": "5",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 472,
+   "y": 17,
+   "ch": "8",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 480,
+   "y": 17,
+   "ch": "2",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 512,
+   "y": 17,
+   "ch": "6",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 544,
+   "y": 17,
+   "ch": "1",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 552,
+   "y": 17,
+   "ch": "9",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 448,
+   "y": 34,
+   "ch": "一",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 464,
+   "y": 34,
+   "ch": "乙",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 568,
+   "y": 34,
+   "ch": "主",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 584,
+   "y": 34,
+   "ch": "公",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 448,
+   "y": 48,
+   "ch": "等",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 464,
+   "y": 48,
+   "ch": "級",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 504,
+   "y": 48,
+   "ch": "體",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 520,
+   "y": 48,
+   "ch": "力",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 488,
+   "y": 48,
+   "ch": "1",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 568,
+   "y": 48,
+   "ch": "2",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 576,
+   "y": 48,
+   "ch": "5",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 584,
+   "y": 48,
+   "ch": "/",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 600,
+   "y": 48,
+   "ch": "2",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 608,
+   "y": 48,
+   "ch": "5",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 504,
+   "y": 62,
+   "ch": "法",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 520,
+   "y": 62,
+   "ch": "力",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 568,
+   "y": 62,
+   "ch": "1",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 576,
+   "y": 62,
+   "ch": "0",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 584,
+   "y": 62,
+   "ch": "/",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 600,
+   "y": 62,
+   "ch": "1",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 608,
+   "y": 62,
+   "ch": "0",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 472,
+   "y": 168,
+   "ch": "金",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 496,
+   "y": 168,
+   "ch": ":",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 576,
+   "y": 168,
+   "ch": "5",
+   "color": "white"
+  },
+  {
+   "t": "ascii",
+   "x": 584,
+   "y": 168,
+   "ch": "0",
+   "color": "white"
+  },
+  {
+   "t": "cjk",
+   "x": 192,
+   "y": 96,
+   "ch": "姓",
+   "color": "black"
+  },
+  {
+   "t": "cjk",
+   "x": 224,
+   "y": 96,
+   "ch": "名",
+   "color": "black"
+  }
+ ],
+ "sprites": [
+  {
+   "t": "img",
+   "src": "gfx/town/portrait.png",
+   "x": 151,
+   "y": 24,
+   "w": 31,
+   "h": 23
+  },
+  {
+   "t": "img",
+   "src": "gfx/town/item_icon.png",
+   "x": 64,
+   "y": 40,
+   "w": 40,
+   "h": 24
+  },
+  {
+   "t": "img",
+   "src": "gfx/town/cursor.png",
+   "x": 321,
+   "y": 101,
+   "w": 8,
+   "h": 14
+  }
+ ]
+}
