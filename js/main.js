@@ -4,6 +4,7 @@
 import { GameFont } from './font.js';
 import { MapScreen } from './map.js';
 import { TownScreen } from './town.js';
+import { SaveScreen } from './save.js';
 
 const W = 640, H = 200;
 const canvas = document.getElementById('screen');
@@ -38,13 +39,14 @@ const L = {
 const font = new GameFont();
 const mapScreen = new MapScreen();
 const townScreen = new TownScreen();
+const saveScreen = new SaveScreen();
 let logoImg = null;
-const state = { screen: 'title', sel: 0, blink: 0, flash: null };
+const state = { screen: 'title', sel: 0, blink: 0, flash: null, saveSel: 0 };
 // 测试钩子:?screen=title|password|menu|flash&sel=0..2 便于无头截图验证
 {
   const q = new URLSearchParams(location.search);
   if (q.get('screen')) state.screen = q.get('screen');
-  if (q.get('sel') !== null) state.sel = +q.get('sel') | 0;
+  if (q.get('sel') !== null) { state.sel = +q.get('sel') | 0; state.saveSel = state.sel; }
   if (q.get('flash')) state.flash = q.get('flash');
   if (q.get('blink') !== null) state.blink = +q.get('blink') | 0;
 }
@@ -160,6 +162,10 @@ function drawTown() {
   townScreen.draw(ctx, font);
 }
 
+function drawSave() {
+  saveScreen.draw(ctx, font, state.saveSel | 0);
+}
+
 function render() {
   state.blink = (state.blink + 1) % 60;
   if (state.screen === 'title') drawTitle();
@@ -168,6 +174,7 @@ function render() {
   else if (state.screen === 'flash') drawFlash();
   else if (state.screen === 'map') drawMap();
   else if (state.screen === 'town') drawTown();
+  else if (state.screen === 'save') drawSave();
   requestAnimationFrame(render);
 }
 
@@ -178,6 +185,12 @@ window.addEventListener('keydown', (e) => {
   if (state.screen === 'flash') { state.screen = 'menu'; return; }
   if (state.screen === 'map') { e.preventDefault(); return; }
   if (state.screen === 'town') { e.preventDefault(); return; }
+  if (state.screen === 'save') {
+    if (e.key === 'ArrowUp') { state.saveSel = ((state.saveSel | 0) + 3) % 4; }
+    else if (e.key === 'ArrowDown') { state.saveSel = ((state.saveSel | 0) + 1) % 4; }
+    e.preventDefault();
+    return;
+  }
   if (state.screen === 'menu') {
     if (e.key === 'ArrowUp') state.sel = (state.sel + 2) % 3;
     else if (e.key === 'ArrowDown') state.sel = (state.sel + 1) % 3;
@@ -201,4 +214,5 @@ logoImg = await new Promise((res, rej) => {
 });
 await mapScreen.load('../assets');
 await townScreen.load('../assets');
+if (state.screen === 'save') if (state.screen === 'save') await saveScreen.load('../assets');
 render();

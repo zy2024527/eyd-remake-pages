@@ -27,9 +27,10 @@ declare -A REF=(
   [menu]=assets/refs/menu.png
   [map]=assets/refs/map.png
   [town]=assets/refs/town_menu.png
+  [save]=assets/refs/save_dialog.png
 )
 
-for s in title password menu map town; do
+for s in title password menu map town save; do
   D=$(mktemp -d /tmp/eydverify.XXXX)
   chromium --headless=new --disable-gpu --no-sandbox \
     --virtual-time-budget=8000 --user-data-dir="$D" \
@@ -46,7 +47,7 @@ import numpy as np
 out = sys.argv[1]
 refs = {'title': 'assets/refs/title.png', 'password': 'assets/refs/password.png',
         'menu': 'assets/refs/menu.png', 'map': 'assets/refs/map.png',
-        'town': 'assets/refs/town_menu.png'}
+        'town': 'assets/refs/town_menu.png', 'save': 'assets/refs/save_dialog.png'}
 print('%-9s %8s  %s' % ('screen', 'diff', 'note'))
 for s, r in refs.items():
     a = Image.open(r).convert('RGB')
