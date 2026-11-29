@@ -2,6 +2,7 @@
 // 画布 640×200(EGA mode 0x0E 逻辑分辨率;实机行倍增显示,重制版直接 640×200 后整数放大)
 // 布局/配色全部取自 DOSBox-X 实机截图度量(docs/runtime-notes.md)
 import { GameFont } from './font.js';
+import { MapScreen } from './map.js';
 
 const W = 640, H = 200;
 const canvas = document.getElementById('screen');
@@ -34,6 +35,7 @@ const L = {
 };
 
 const font = new GameFont();
+const mapScreen = new MapScreen();
 let logoImg = null;
 const state = { screen: 'title', sel: 0, blink: 0, flash: null };
 // 测试钩子:?screen=title|password|menu|flash&sel=0..2 便于无头截图验证
@@ -145,12 +147,20 @@ function drawFlash() {
   font.draw(ctx, sub, (W - font.measure(sub)) / 2, 90, C.yellow);
 }
 
+// 世界地图屏(第 7 步):左水边 + 地图视口 + 右面板。
+// 目前只逆向出地图视口的图块布局;左水边与右面板留待下一步逐像素抄录。
+function drawMap() {
+  ctx.fillStyle = C.black; ctx.fillRect(0, 0, W, H);
+  mapScreen.drawView(ctx);
+}
+
 function render() {
   state.blink = (state.blink + 1) % 60;
   if (state.screen === 'title') drawTitle();
   else if (state.screen === 'password') drawPassword();
   else if (state.screen === 'menu') drawMenu();
   else if (state.screen === 'flash') drawFlash();
+  else if (state.screen === 'map') drawMap();
   requestAnimationFrame(render);
 }
 
@@ -159,6 +169,7 @@ window.addEventListener('keydown', (e) => {
   if (state.screen === 'title') { state.screen = 'password'; return; }
   if (state.screen === 'password') { state.screen = 'menu'; return; }
   if (state.screen === 'flash') { state.screen = 'menu'; return; }
+  if (state.screen === 'map') { e.preventDefault(); return; }
   if (state.screen === 'menu') {
     if (e.key === 'ArrowUp') state.sel = (state.sel + 2) % 3;
     else if (e.key === 'ArrowDown') state.sel = (state.sel + 1) % 3;
@@ -180,4 +191,5 @@ logoImg = await new Promise((res, rej) => {
   im.onerror = () => rej(new Error('LOGO load fail'));
   im.src = '../assets/gfx/npk/LOGO.png';
 });
+await mapScreen.load('../assets');
 render();

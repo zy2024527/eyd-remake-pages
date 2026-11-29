@@ -1,0 +1,8 @@
+{
+ "tile_w": 24,
+ "tile_h": 12,
+ "cols": 15,
+ "rows": 10,
+ "count": 150,
+ "sheet": "../gfx/map_tiles.png"
+}
