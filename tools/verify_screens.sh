@@ -29,16 +29,22 @@ declare -A REF=(
   [town]=assets/refs/town_menu.png
   [save]=assets/refs/save_dialog.png
   [namegrid]=assets/refs/namegrid.png
+  [namegrid_named]=assets/refs/namegrid_named.png
 )
 
-for s in title password menu map town save namegrid; do
+for s in title password menu map town save namegrid namegrid_named; do
+  # 屏幕参数:namegrid_named = 名格 + 名字「入久」+ 光标 [3,3](对实机帧 name2)
+  case "$s" in
+    namegrid_named) U="screen=namegrid&name=%E5%85%A5%E4%B9%85&ngcell=3,3" ;;
+    *) U="screen=$s&blink=0" ;;
+  esac
   rm -f "$OUT/${s}.wf."*
   for try in 1 2 3; do
     D=$(mktemp -d /tmp/eydverify.XXXX)
     chromium --headless=new --disable-gpu --no-sandbox \
       --virtual-time-budget=8000 --user-data-dir="$D" \
       --screenshot="$OUT/$s.png" --window-size=1960,660 \
-      "http://localhost:$PORT/js/index.html?screen=$s&blink=0&v=$(date +%s%N)" >/dev/null 2>&1
+      "http://localhost:$PORT/js/index.html?$U&v=$(date +%s%N)" >/dev/null 2>&1
     rm -rf "$D"
     magick "$OUT/$s.png" -crop 1920x600+16+16 +repage -filter point -resize 640x200\! "$OUT/${s}_640.png"
     # 每屏 3 拍取白色最多帧:async 加载竞态会拍到全黑/半帧(白字缺失),
@@ -59,7 +65,8 @@ out = sys.argv[1]
 refs = {'title': 'assets/refs/title.png', 'password': 'assets/refs/password.png',
         'menu': 'assets/refs/menu.png', 'map': 'assets/refs/map.png',
         'town': 'assets/refs/town_menu.png', 'save': 'assets/refs/save_dialog.png',
-        'namegrid': 'assets/refs/namegrid.png'}
+        'namegrid': 'assets/refs/namegrid.png',
+        'namegrid_named': 'assets/refs/namegrid_named.png'}
 print('%-9s %8s  %s' % ('screen', 'diff', 'note'))
 for s, r in refs.items():
     a = Image.open(r).convert('RGB')

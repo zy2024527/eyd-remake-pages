@@ -22,7 +22,7 @@ export class NameGridScreen {
     return { x: this.json.cursor.x, y: this.json.cursor.y };
   }
 
-  draw(ctx, font, cur = null) {
+  draw(ctx, font, cur = null, name = '') {
     if (!this.ready) return;
     const c = cur || this.cursorCell();
     const { ops, cursor } = this.json;
@@ -30,8 +30,13 @@ export class NameGridScreen {
     ctx.fillRect(0, 0, 640, 200);
     ctx.drawImage(this.chrome, 0, 0);
     for (const o of ops) {
-      if (o.sel) continue; // 光标格字形最后画
-      this._glyph(ctx, font, o, o.x, o.y, 'white');
+      this._glyph(ctx, font, o, o.x, o.y, 'white');   // 全部白字(含 f0008 光标格底字)
+    }
+    // 名字行:3 条固定白虚线(槽 0..2,x+1..x+15 @y45)+ 名字(≤2 字,x=288+16k,y40)
+    ctx.fillStyle = '#fff';
+    for (let k = 0; k < 3; k++) ctx.fillRect(241 + 16 * k, 45, 15, 1);
+    for (let k = 0; k < (name || '').length && k < 2; k++) {
+      font.draw(ctx, name[k], 288 + 16 * k, 40, 'white');
     }
     // 光标 = 黄块 16×12 + 黑字形
     ctx.fillStyle = 'rgb(255,255,85)';

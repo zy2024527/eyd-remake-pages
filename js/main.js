@@ -49,7 +49,7 @@ const townScreen = new TownScreen();
 const saveScreen = new SaveScreen();
 const namegridScreen = new NameGridScreen();
 let logoImg = null;
-const state = { screen: 'title', sel: 0, blink: 0, flash: null, saveSel: 0, ng: null };
+const state = { screen: 'title', sel: 0, blink: 0, flash: null, saveSel: 0, ng: null, ngName: '' };
 // 测试钩子:?screen=title|password|menu|flash&sel=0..2 便于无头截图验证
 {
   const q = new URLSearchParams(location.search);
@@ -57,6 +57,11 @@ const state = { screen: 'title', sel: 0, blink: 0, flash: null, saveSel: 0, ng: 
   if (q.get('sel') !== null) { state.sel = +q.get('sel') | 0; state.saveSel = state.sel; }
   if (q.get('flash')) state.flash = q.get('flash');
   if (q.get('blink') !== null) state.blink = +q.get('blink') | 0;
+  if (q.get('name')) state.ngName = q.get('name');
+  if (q.get('ngcell')) {            // col,row → 光标格(验证钩子)
+    const [cc, rr] = q.get('ngcell').split(',').map(Number);
+    state.ng = { x: 168 + 40 * cc, y: 88 + 12 * rr };
+  }
 }
 
 // ---- 绘制原语 ----
@@ -175,7 +180,7 @@ function drawSave() {
 }
 
 function drawNamegrid() {
-  namegridScreen.draw(ctx, font, state.ng);
+  namegridScreen.draw(ctx, font, state.ng, state.ngName);
 }
 
 function render() {
@@ -221,6 +226,15 @@ window.addEventListener('keydown', (e) => {
         if (hasOp(COLS[ni], ROWS[nr])) { ci = ni; ri = nr; break; }
       }
       state.ng = { x: COLS[ci], y: ROWS[ri] };
+    } else if (e.key === 'Enter') {
+      // 选字追加(实机:Enter 选中光标格字形,名字行即时显示,≤7 字)
+      // 底行命令:前頁(x368)/後頁(x408)/結束(x448,y172)
+      const op = ops.find((o) => o.x === c.x && o.y === c.y);
+      if (c.y === 172 && c.x === 448) state.screen = 'map';       // 結束
+      else if (c.y === 172) { /* 前頁/後頁:第二页字表未解(开放) */ }
+      else if (op && op.ch && !op.ch.startsWith('bmp:') && state.ngName.length < 2) {
+        state.ngName += op.ch;   // 名字 ≤2 字(实机:面板名字格 = 3 固定「一」+ 2 字名)
+      }
     }
     e.preventDefault();
     return;
