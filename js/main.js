@@ -147,11 +147,10 @@ function drawFlash() {
   font.draw(ctx, sub, (W - font.measure(sub)) / 2, 90, C.yellow);
 }
 
-// 世界地图屏(第 7 步):左水边 + 地图视口 + 右面板。
-// 目前只逆向出地图视口的图块布局;左水边与右面板留待下一步逐像素抄录。
+// 世界地图屏(第 7 步):左水边 + 地图视口 + 右面板 + 面板文字。
+// chrome(左水边/面板镶边)由实机帧抄录(二进制源待逆向),文字用 STDCP12 字模重绘。
 function drawMap() {
-  ctx.fillStyle = C.black; ctx.fillRect(0, 0, W, H);
-  mapScreen.drawView(ctx);
+  mapScreen.draw(ctx, font);
 }
 
 function render() {

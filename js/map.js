@@ -10,56 +10,93 @@
 //   右面板    x 380..639           (待逆向)
 
 export const MAP = {
-  tileW: 24,
-  tileH: 12,
-  cols: 15,
-  rows: 13,
-  x: 32,          // 第 0 列左缘
-  y: 16,          // 第 0 行上缘
-  viewW: 348,     // x 32..379
-  viewH: 156,     // y 16..171
+  tileW: 24, tileH: 12, cols: 15, rows: 10, count: 150,
+  viewX: 32, viewY: 16, viewW: 360, viewH: 156,
 };
 
 export class MapScreen {
   constructor() {
-    this.sheet = null;      // ImageBitmap/HTMLImageElement
-    this.layout = null;     // { tiles: number[][] }
-    this.ready = false;
+    this.atlas = null;
+    this.data = {};
+    this.tileData = new Array(MAP.count).fill(null);
+    this.chrome = null;
+    this.panelGeo = null;
   }
 
-  async load(base = '../assets') {
-    const [sheet, layout] = await Promise.all([
-      new Promise((res, rej) => {
-        const im = new Image();
-        im.onload = () => res(im);
-        im.onerror = () => rej(new Error('map_tiles.png'));
-        im.src = `${base}/gfx/map_tiles.png`;
-      }),
-      fetch(`${base}/data/map_layout.json`).then(r => r.json()),
-    ]);
-    this.sheet = sheet;
-    this.layout = layout;
-    this.ready = true;
+  async load(base) {
+    const loadJSON = async (p) => {
+      const r = await fetch(base + '/' + p);
+      if (!r.ok) throw new Error(p + ' ' + r.status);
+      return r.json();
+    };
+    const loadImg = async (p) => {
+      const img = new Image();
+      img.src = base + '/' + p;
+      await img.decode();
+      return img;
+    };
+    this.data = await loadJSON('data/map_layout.json');
+    const meta = await loadJSON('data/map_tiles.json');
+    Object.assign(MAP, { tileW: meta.tile_w, tileH: meta.tile_h,
+                         cols: meta.cols, rows: meta.rows, count: meta.count });
+    this.atlas = await loadImg('gfx/map_tiles.png');
+    this.chrome = await loadImg('gfx/chrome_map.png');
+    this.panelGeo = await loadJSON('data/map_panel.json');
+
+    // 拆出每块图元的像素(整数调色板索引),供逐像素比对/测试用
+    const cv = document.createElement('canvas');
+    cv.width = this.atlas.width; cv.height = this.atlas.height;
+    const c = cv.getContext('2d', { willReadFrequently: true });
+    c.drawImage(this.atlas, 0, 0);
+    const px = c.getImageData(0, 0, this.atlas.width, this.atlas.height);
+    for (let i = 0; i < MAP.count; i++) {
+      const tx = (i % MAP.cols) * MAP.tileW, ty = Math.floor(i / MAP.cols) * MAP.tileH;
+      const arr = [];
+      for (let y = 0; y < MAP.tileH; y++) {
+        for (let x = 0; x < MAP.tileW; x++) {
+          const o = ((ty + y) * this.atlas.width + (tx + x)) * 4;
+          arr.push([px.data[o], px.data[o + 1], px.data[o + 2]]);
+        }
+      }
+      this.tileData[i] = arr;
+    }
     return this;
   }
 
-  /** 把一个 24×12 图块画到 (dx,dy)。图块排布:15 列 × 10 行。 */
   drawTile(ctx, id, dx, dy) {
-    const sx = (id % 15) * MAP.tileW;
-    const sy = ((id / 15) | 0) * MAP.tileH;
-    ctx.drawImage(this.sheet, sx, sy, MAP.tileW, MAP.tileH, dx, dy, MAP.tileW, MAP.tileH);
+    const tx = (id % MAP.cols) * MAP.tileW, ty = Math.floor(id / MAP.cols) * MAP.tileH;
+    ctx.drawImage(this.atlas, tx, ty, MAP.tileW, MAP.tileH, dx, dy, MAP.tileW, MAP.tileH);
   }
 
-  /** 只画地图视口(不含左水边 / 右面板)。 */
   drawView(ctx) {
-    if (!this.ready) return;
-    const { tiles } = this.layout;
-    for (let r = 0; r < MAP.rows; r++) {
-      for (let c = 0; c < MAP.cols; c++) {
-        const id = tiles[r][c];
-        if (id === undefined || id < 0) continue;
-        this.drawTile(ctx, id, MAP.x + c * MAP.tileW, MAP.y + r * MAP.tileH);
+    const m = this.data.tiles || [];
+    for (let r = 0; r < m.length; r++) {
+      const row = m[r];
+      if (!row) continue;
+      for (let c = 0; c < row.length; c++) {
+        const id = row[c];
+        if (id >= 0 && id < MAP.count) {
+          this.drawTile(ctx, id, MAP.viewX + c * MAP.tileW, MAP.viewY + r * MAP.tileH);
+        }
       }
     }
   }
+
+  // 地图全屏:chrome(左水边 + 上下装饰带 + 右面板镶边)→ 图块视口 → 面板文字
+  draw(ctx, font) {
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, 640, 200);
+    if (this.chrome) ctx.drawImage(this.chrome, 0, 0);
+    this.drawView(ctx);
+    if (font && this.panelGeo) {
+      for (const row of this.panelGeo.text_rows) {
+        font.draw(ctx, row.text, row.x, row.y, '#fff');
+      }
+    }
+  }
+}
+
+if (typeof window !== 'undefined') {
+  window.MAP = MAP;
+  window.MapScreen = MapScreen;
 }

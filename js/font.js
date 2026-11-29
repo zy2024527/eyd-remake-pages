@@ -1,6 +1,6 @@
 // font.js — 伊忍道字模渲染
-//  - 11px 常规字体:STDCP12.PAT(16×11 单元格,atlas.png + index.json)
-//      全宽字 16px 步距;ASCII 半宽 8px 步距(取单元格中核 cols 4..11,cell = code+186)
+//  - 11px 常规字体:STDCP12.PAT(16×11 单元格,atlas.png + index.json)→ CJK 全宽 16px
+//  - 8×11 ASCII 位图:MAIN.EXE fo 0x4FBB0,步长 12B,0x20..0x7F(ascii11.json)
 //  - 14px 密码字体:MAIN.EXE 0xA115 表(16×14)+ 半角标点(password14.json)
 export class GameFont {
   constructor() {
@@ -11,7 +11,7 @@ export class GameFont {
   }
 
   async load(atlasUrl, indexUrl) {
-    const [img, idx] = await Promise.all([
+    const [img, idx, ascii] = await Promise.all([
       new Promise((res, rej) => {
         const im = new Image();
         im.onload = () => res(im);
@@ -19,9 +19,11 @@ export class GameFont {
         im.src = atlasUrl;
       }),
       fetch(indexUrl).then((r) => r.json()),
+      fetch('../assets/gfx/font/ascii11.json').then((r) => r.json()),
     ]);
     this.atlas = img;
     this.map = idx.map;
+    this.ascii = ascii.glyphs;
     this.cellW = idx.cell_w;
     this.cellH = idx.cell_h;
     this.cols = idx.cols;
@@ -43,16 +45,27 @@ export class GameFont {
       g.globalCompositeOperation = 'source-in';
       g.fillStyle = color;
       g.fillRect(0, 0, c.width, c.height);
+      g.globalCompositeOperation = 'source-over';  // 之后 fillRect 才能画 ASCII 位图
       this.tinted.set(color, c);
     }
     return c;
   }
 
-  // ASCII 字面量 → 半宽格(code+186);其余走 map
+  // 两字节码 → STDCP12.PAT 字模槽位(仅 CJK);ASCII 走 drawAscii
   cell(ch) {
-    const c = ch.codePointAt(0);
-    if (c < 0x80) return c + 186;
     return this.map[ch] === undefined ? -1 : this.map[ch];
+  }
+
+  // 8×11 ASCII 位图(高位在左),逐像素画在 per-color 缓存上
+  drawAscii(ctx, ch, x, y) {
+    const g = this.ascii[ch.codePointAt(0)];
+    if (!g) return;
+    for (let r = 0; r < 11; r++) {
+      const bits = g[r] || 0;
+      for (let b = 0; b < 8; b++) {
+        if (bits & (0x80 >> b)) ctx.fillRect(x + b, y + r, 1, 1);
+      }
+    }
   }
 
   charW(ch) { return ch.codePointAt(0) < 0x80 ? 8 : 16; }
@@ -67,14 +80,23 @@ export class GameFont {
   draw(ctx, str, x, y, color = '#fff') {
     const atlas = this._tinted(color);
     let cx = x;
+    ctx.fillStyle = color;          // drawAscii 用 fillRect,需自带颜色
     for (const ch of str) {
-      const i = this.cell(ch);
+      if (ch === '\uFF1A') {          // 全角「：」= 16px 格里**右对齐**的 ASCII ':'(实机钉死)
+        this.drawAscii(ctx, ':', cx + 8, y);
+        cx += 16;
+        continue;
+      }
       const w = this.charW(ch);
-      if (i >= 0) {
-        const sx = (i % this.cols) * this.cellW;
-        const sy = ((i / this.cols) | 0) * this.cellH;
-        if (w === 8) ctx.drawImage(atlas, sx + 4, sy, 8, this.cellH, cx, y, 8, this.cellH);
-        else ctx.drawImage(atlas, sx, sy, this.cellW, this.cellH, cx, y, this.cellW, this.cellH);
+      if (ch.codePointAt(0) < 0x80) {
+        this.drawAscii(ctx, ch, cx, y);     // 8×11 ASCII 位图
+      } else {
+        const i = this.cell(ch);
+        if (i >= 0) {
+          const sx = (i % this.cols) * this.cellW;
+          const sy = ((i / this.cols) | 0) * this.cellH;
+          ctx.drawImage(atlas, sx, sy, this.cellW, this.cellH, cx, y, this.cellW, this.cellH);
+        }
       }
       cx += w;
     }
