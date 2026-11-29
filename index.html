@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>伊忍道 (EYD) — JS 重制</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { background:#111; color:#eee; font-family:system-ui,sans-serif; max-width:720px; margin:2rem auto; padding:0 1rem; }
+  h1 { font-weight:600; }
+  a { color:#8cf; }
+  code { background:#222; padding:0 .3em; border-radius:3px; }
+</style>
+</head>
+<body>
+<h1>伊忍道 (EYD, KOEI 1991) — JS 重制</h1>
+<p>KOEI 1991 年 DOS 游戏《伊忍道》的浏览器重制。所有素材由
+<code>tools/</code> 从原作提取,画面逐像素对照实机验证。</p>
+<p><a href="js/index.html"><strong>▶ 进入游戏</strong></a></p>
+<ul>
+  <li>已重制屏:title / password / menu / namegrid(选字格)/ map(地图+面板)/ town(客栈)/ save(存档)</li>
+  <li>验证:<code>tools/verify_screens.sh</code> 八屏回归,title/password/menu/town/save/namegrid/namegrid_named = 0.00%,map = 0.34%(角色精灵动态区)</li>
+  <li>资料:格式破解 <code>docs/formats-findings.md</code> · 迷宫数据 <code>docs/danjon-format.md</code> · 实机探索 <code>docs/step8-exploration.md</code> · 地图菜单 <code>docs/step9-map-menu.md</code></li>
+</ul>
+<p>URL 钩子:<code>js/index.html?screen=map</code>、<code>?screen=namegrid&amp;name=入久</code>、<code>?screen=town</code>、<code>?screen=save&amp;sel=1</code> …</p>
+</body>
+</html>
