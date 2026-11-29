@@ -9,8 +9,14 @@ import { NameGridScreen } from './namegrid.js';
 
 const W = 640, H = 200;
 const canvas = document.getElementById('screen');
-const ctx = canvas.getContext('2d');
+// 全部绘制走离屏 back,每帧末尾一次 blit 到可见画布——
+// headless 截图偶发抓到半帧(文字未上色),单次 blit 使其结构上不可能
+const back = document.createElement('canvas');
+back.width = W; back.height = H;
+const ctx = back.getContext('2d');
 ctx.imageSmoothingEnabled = false;
+const front = canvas.getContext('2d');
+front.imageSmoothingEnabled = false;
 
 // ---- EGA 标准色(DOSBox 调色板 85/255) ----
 const C = {
@@ -182,6 +188,7 @@ function render() {
   else if (state.screen === 'town') drawTown();
   else if (state.screen === 'save') drawSave();
   else if (state.screen === 'namegrid') drawNamegrid();
+  front.drawImage(back, 0, 0);   // 原子换帧
   requestAnimationFrame(render);
 }
 

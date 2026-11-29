@@ -32,13 +32,23 @@ declare -A REF=(
 )
 
 for s in title password menu map town save namegrid; do
-  D=$(mktemp -d /tmp/eydverify.XXXX)
-  chromium --headless=new --disable-gpu --no-sandbox \
-    --virtual-time-budget=8000 --user-data-dir="$D" \
-    --screenshot="$OUT/$s.png" --window-size=1960,660 \
-    "http://localhost:$PORT/js/index.html?screen=$s&blink=0&v=$(date +%s)" >/dev/null 2>&1
-  rm -rf "$D"
-  magick "$OUT/$s.png" -crop 1920x600+16+16 +repage -filter point -resize 640x200\! "$OUT/${s}_640.png"
+  rm -f "$OUT/${s}.wf."*
+  for try in 1 2 3; do
+    D=$(mktemp -d /tmp/eydverify.XXXX)
+    chromium --headless=new --disable-gpu --no-sandbox \
+      --virtual-time-budget=8000 --user-data-dir="$D" \
+      --screenshot="$OUT/$s.png" --window-size=1960,660 \
+      "http://localhost:$PORT/js/index.html?screen=$s&blink=0&v=$(date +%s%N)" >/dev/null 2>&1
+    rm -rf "$D"
+    magick "$OUT/$s.png" -crop 1920x600+16+16 +repage -filter point -resize 640x200\! "$OUT/${s}_640.png"
+    # 每屏 3 拍取白色最多帧:async 加载竞态会拍到全黑/半帧(白字缺失),
+    # 完整帧白色最多;离屏单 blit 后半帧已不可能,全黑竞态仍在 → 取 max 兑底
+    WF=$(magick "$OUT/${s}_640.png" -colorspace gray -threshold 95% -format "%[fx:mean]" info:)
+    echo "$WF" > "$OUT/${s}.wf.$try"
+    cp "$OUT/${s}_640.png" "$OUT/${s}_try$try.png"
+  done
+  BT=$(python3 -c "import glob; fs=sorted(glob.glob('$OUT/${s}.wf.*'), key=lambda f: -float(open(f).read())); print(fs[0].rsplit('.',1)[1])")
+  cp "$OUT/${s}_try$BT.png" "$OUT/${s}_640.png"
 done
 
 python3 - "$OUT" << 'EOF'

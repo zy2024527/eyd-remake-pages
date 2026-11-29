@@ -31,13 +31,29 @@ export class NameGridScreen {
     ctx.drawImage(this.chrome, 0, 0);
     for (const o of ops) {
       if (o.sel) continue; // 光标格字形最后画
-      font.draw(ctx, o.ch, o.x, o.y, 'white', o.form);
+      this._glyph(ctx, font, o, o.x, o.y, 'white');
     }
     // 光标 = 黄块 16×12 + 黑字形
     ctx.fillStyle = 'rgb(255,255,85)';
     ctx.fillRect(c.x, c.y, cursor.w, cursor.h);
     const sel = ops.find((o) => o.sel && o.x === c.x && o.y === c.y) ||
       ops.find((o) => o.x === c.x && o.y === c.y);
-    if (sel) font.draw(ctx, sel.ch, c.x, c.y, 'black');
+    if (sel) this._glyph(ctx, font, sel, c.x, c.y, 'black');
+  }
+
+  // 字形绘制:op.ch 为字模字符(font.draw)或 'bmp:xxxx,...' 位图(逐像素)
+  _glyph(ctx, font, o, x, y, color) {
+    if (o.ch.startsWith('bmp:')) {
+      ctx.fillStyle = color;
+      const rows = o.ch.slice(4).split(',');
+      for (let dy = 0; dy < rows.length; dy++) {
+        const v = parseInt(rows[dy], 16);
+        for (let dx = 0; dx < 16; dx++) {
+          if (v & (0x8000 >> dx)) ctx.fillRect(x + dx, y + dy, 1, 1);
+        }
+      }
+    } else {
+      font.draw(ctx, o.ch, x, y, color, o.form);
+    }
   }
 }

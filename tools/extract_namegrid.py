@@ -98,6 +98,26 @@ def main():
         raise SystemExit('未找到光标格(黄字)')
     ops.sort(key=lambda t: (t[1], t[0]))
 
+    # ---- 残留字形普查:掩码反查漏配的字形改收 bmp op(禁止藏进 chrome)----
+    # 槽位集:字格 8×8 + 底行 2 字命令槽 + 提示行/标题行
+    slots = [(168 + 40 * c, 88 + 12 * r) for r in range(8) for c in range(8)]
+    slots += [(x, 172) for x in (384, 424, 464)]
+    slots += [(216 + 16 * k, 28) for k in range(6)]
+    slots += [(280 + 16 * k, 70) for k in range(5)]
+    have = {(x, y) for (x, y, ch, s) in ops}
+    white_ink = np.all(ref == np.array(white), axis=2)
+    black_ink = np.all(ref == 0, axis=2)
+    for (sx, sy) in slots:
+        if (sx, sy) in have:
+            continue
+        ink = white_ink[sy:sy + CH, sx:sx + CW] | (
+            black_ink[sy:sy + CH, sx:sx + CW] if (sx, sy) == cursor else False)
+        if ink.any():
+            ops.append((sx, sy, 'bmp:' + ','.join(
+                '%04x' % int(''.join('1' if v else '0' for v in row), 2)
+                for row in ink.astype(np.uint8)), False))
+    ops.sort(key=lambda t: (t[1], t[0]))
+
     # ---- 擦除字形 → chrome ----
     chrome = ref.copy()
     for (x, y, ch, is_sel) in ops:
@@ -111,7 +131,24 @@ def main():
             bg = cnt.most_common(1)[0][0]
             chrome[y:y + 12, x:x + 16] = bg
         else:
-            erase(chrome, x, y, CW if ord(ch) > 0x7F else 8, CH, np.array(white))
+            if ch.startswith('bmp:'):
+                bg = T.dominant_bg(ref, x, y, CW, CH, np.array(white))
+                rows = [int(v, 16) for v in ch[4:].split(',')]
+                for dy, v in enumerate(rows):
+                    for dx in range(CW):
+                        if v & (0x8000 >> dx):
+                            chrome[y + dy, x + dx] = bg
+            else:
+                erase(chrome, x, y, CW if ord(ch) > 0x7F else 8, CH, np.array(white))
+
+    # ---- chrome 洁净断言:所有槽位窗内不得残留白/黑/黄墨(堵「漏配字形藏进 chrome」）----
+    cw_ = np.all(chrome == np.array(white), axis=2)
+    cb_ = np.all(chrome == 0, axis=2)
+    cy_ = np.all(chrome == np.array(yellow), axis=2)
+    for (sx, sy) in slots:
+        if cw_[sy:sy + CH, sx:sx + CW].any() or cb_[sy:sy + CH, sx:sx + CW].any() \
+                or cy_[sy:sy + 12, sx:sx + CW].any():
+            raise SystemExit('chrome 残留墨 @(%d,%d)' % (sx, sy))
 
     # ---- 自证:chrome + 回放 == 参考帧 ----
     reimg = Image.new('RGB', (W, H))
@@ -128,7 +165,12 @@ def main():
         if is_sel:
             arr[y:y + 12, x:x + 16] = np.array(yellow, dtype=np.uint8)  # 黄块
         col = np.array((0, 0, 0) if is_sel else white, dtype=np.uint8)   # 黑/白字形
-        if ord(ch) > 0x7F:
+        if ch.startswith('bmp:'):
+            for dy, v in enumerate(int(v, 16) for v in ch[4:].split(',')):
+                for dx in range(16):
+                    if v & (0x8000 >> dx):
+                        arr[y + dy, x + dx] = col
+        elif ord(ch) > 0x7F:
             i = amap[ch]
             r, c = divmod(i, 64)
             cell = atlas[r * 11:r * 11 + 11, c * 16:c * 16 + 16]
