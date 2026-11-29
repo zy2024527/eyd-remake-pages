@@ -92,6 +92,7 @@ def parse_slot(slot, index):
             continue
         name = decode(rec[9:19]).rstrip('·')
         recs.append({
+            'raw_hex': rec.hex(' '),
             'offset': o,
             'name': name,
             'head_hex': rec[:9].hex(' '),
