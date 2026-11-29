@@ -77,13 +77,13 @@ export class GameFont {
   }
 
   // 11px 常规字体:y = 字模单元顶(实测字形 ink 即行 0..10)
-  draw(ctx, str, x, y, color = '#fff') {
+  draw(ctx, str, x, y, color = '#fff', form = null) {
     const atlas = this._tinted(color);
     let cx = x;
     ctx.fillStyle = color;          // drawAscii 用 fillRect,需自带颜色
     for (const ch of str) {
-      if (ch === '\uFF1A') {          // 全角「：」= 16px 格里**右对齐**的 ASCII ':'(实机钉死)
-        this.drawAscii(ctx, ':', cx + 8, y);
+      if (ch === '\uFF1A' && form !== 'atlas') {   // 全角「:」= 16px 格右对齐 ASCII ':'(map 面板);
+        this.drawAscii(ctx, ':', cx + 8, y);      // namegrid 屏为 atlas 字形(form:'atlas',冒点 +7)
         cx += 16;
         continue;
       }

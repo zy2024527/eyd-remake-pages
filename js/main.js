@@ -5,6 +5,7 @@ import { GameFont } from './font.js';
 import { MapScreen } from './map.js';
 import { TownScreen } from './town.js';
 import { SaveScreen } from './save.js';
+import { NameGridScreen } from './namegrid.js';
 
 const W = 640, H = 200;
 const canvas = document.getElementById('screen');
@@ -40,8 +41,9 @@ const font = new GameFont();
 const mapScreen = new MapScreen();
 const townScreen = new TownScreen();
 const saveScreen = new SaveScreen();
+const namegridScreen = new NameGridScreen();
 let logoImg = null;
-const state = { screen: 'title', sel: 0, blink: 0, flash: null, saveSel: 0 };
+const state = { screen: 'title', sel: 0, blink: 0, flash: null, saveSel: 0, ng: null };
 // 测试钩子:?screen=title|password|menu|flash&sel=0..2 便于无头截图验证
 {
   const q = new URLSearchParams(location.search);
@@ -166,6 +168,10 @@ function drawSave() {
   saveScreen.draw(ctx, font, state.saveSel | 0);
 }
 
+function drawNamegrid() {
+  namegridScreen.draw(ctx, font, state.ng);
+}
+
 function render() {
   state.blink = (state.blink + 1) % 60;
   if (state.screen === 'title') drawTitle();
@@ -175,6 +181,7 @@ function render() {
   else if (state.screen === 'map') drawMap();
   else if (state.screen === 'town') drawTown();
   else if (state.screen === 'save') drawSave();
+  else if (state.screen === 'namegrid') drawNamegrid();
   requestAnimationFrame(render);
 }
 
@@ -188,6 +195,26 @@ window.addEventListener('keydown', (e) => {
   if (state.screen === 'save') {
     if (e.key === 'ArrowUp') { state.saveSel = ((state.saveSel | 0) + 3) % 4; }
     else if (e.key === 'ArrowDown') { state.saveSel = ((state.saveSel | 0) + 1) % 4; }
+    e.preventDefault();
+    return;
+  }
+  if (state.screen === 'namegrid') {
+    // 光标在 8 列×8 行字格间移动(跳过空格,如 (208,112));Enter 选字待后续
+    const COLS = [168, 208, 248, 288, 328, 368, 408, 448];
+    const ROWS = [88, 100, 112, 124, 136, 148, 160, 172];
+    const ops = namegridScreen.json.ops;
+    const hasOp = (x, y) => ops.some((o) => o.x === x && o.y === y);
+    let c = state.ng || namegridScreen.cursorCell();
+    let ci = COLS.indexOf(c.x), ri = ROWS.indexOf(c.y);
+    const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (step) {
+      for (let k = 1; k <= 8; k++) {
+        const ni = ci + step[0] * k, nr = ri + step[1] * k;
+        if (ni < 0 || ni > 7 || nr < 0 || nr > 7) break;
+        if (hasOp(COLS[ni], ROWS[nr])) { ci = ni; ri = nr; break; }
+      }
+      state.ng = { x: COLS[ci], y: ROWS[ri] };
+    }
     e.preventDefault();
     return;
   }
@@ -214,5 +241,6 @@ logoImg = await new Promise((res, rej) => {
 });
 await mapScreen.load('../assets');
 await townScreen.load('../assets');
-if (state.screen === 'save') if (state.screen === 'save') await saveScreen.load('../assets');
+if (state.screen === 'save') await saveScreen.load('../assets');
+if (state.screen === 'namegrid') await namegridScreen.load('../assets');
 render();
