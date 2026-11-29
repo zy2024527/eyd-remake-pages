@@ -185,14 +185,21 @@ function drawNamegrid() {
 
 function render() {
   state.blink = (state.blink + 1) % 60;
-  if (state.screen === 'title') drawTitle();
-  else if (state.screen === 'password') drawPassword();
-  else if (state.screen === 'menu') drawMenu();
-  else if (state.screen === 'flash') drawFlash();
-  else if (state.screen === 'map') drawMap();
-  else if (state.screen === 'town') drawTown();
-  else if (state.screen === 'save') drawSave();
-  else if (state.screen === 'namegrid') drawNamegrid();
+  try {
+    if (state.screen === 'title') drawTitle();
+    else if (state.screen === 'password') drawPassword();
+    else if (state.screen === 'menu') drawMenu();
+    else if (state.screen === 'flash') drawFlash();
+    else if (state.screen === 'map') drawMap();
+    else if (state.screen === 'town') drawTown();
+    else if (state.screen === 'save') drawSave();
+    else if (state.screen === 'namegrid') drawNamegrid();
+  } catch (err) {
+    console.error('draw failed:', state.screen, err);   // 不再静默黑屏
+    back.fillStyle = '#000'; back.fillRect(0, 0, 640, 200);
+    font.draw(back, 'DRAW ERROR ' + state.screen, 8, 8, '#f55');
+    font.draw(back, String(err).slice(0, 60), 8, 24, '#f55');
+  }
   front.drawImage(back, 0, 0);   // 原子换帧
   requestAnimationFrame(render);
 }
@@ -271,6 +278,7 @@ logoImg = await new Promise((res, rej) => {
 });
 await mapScreen.load('../assets');
 await townScreen.load('../assets');
-if (state.screen === 'save') await saveScreen.load('../assets');
-if (state.screen === 'namegrid') await namegridScreen.load('../assets');
+// 全部预载(勿按当前屏条件加载 —— 菜单运行时跳转过去会因未加载而绘制崩溃)
+await saveScreen.load('../assets');
+await namegridScreen.load('../assets');
 render();
