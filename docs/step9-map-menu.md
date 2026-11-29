@@ -68,3 +68,18 @@
 1. 逐指令(搜索/隊列/道具/情報/術)子屏建模;
 2. 「搜索」在城/迷宫处 → 进入城镇屏/迷宫屏(danjon.json 数据层已备);
 3. 迷宫屏 JS 重制 → 战斗 → Pages。
+
+---
+
+## 8. GitHub Pages 部署(终极目标里程碑)
+
+- **主仓(私有)**:https://github.com/zy2024527/eyd-remake(RE/文档/全史)
+- **部署仓(公开)**:https://github.com/zy2024527/eyd-remake-pages → **https://zy2024527.github.io/eyd-remake-pages/**
+  - 该 GitHub 计划的私有库不支持 Pages(422 "plan does not support")→ 按终极目标开独立公开仓
+  - 内容 = master 同步推送(`git push pages master`);入口 `index.html` → `js/index.html`
+- **验证**:
+  - HTTP 层:入口/js/资源 全 200;PNG 字节与本地逐一相等
+  - headless 截图 = 黑帧 → **虚拟时钟跑在网络栈前**(init 未完即截图;dbg 日志里 `map_panel.json` 根本没来得及请求)→ 非站点故障
+  - **实机浏览器(X11 chromium + magick import)实拍 = 游戏地图屏正常渲染** ✓(URL `js/index.html?screen=map`)
+  - 本地像素回归(同代码)= map 432px、其余 7 屏 0.00%,为最终像素真值
+- 注意:chromium snap 默认 Wayland 原生(xdotool 不可见)→ 用 `--ozone-platform=x11` 才能实拍
